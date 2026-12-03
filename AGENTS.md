@@ -35,3 +35,25 @@ O projeto inclui `spring-boot-starter-test`, mas ainda não possui testes versio
 ## Commits e Pull Requests
 
 O histórico recente usa assuntos curtos, imperativos e em português, por exemplo `Adiciona cache-aside com Redis no PlanoService`. Mantenha cada commit focado e descreva a funcionalidade alterada. Pull requests devem explicar a mudança de comportamento, vincular a issue quando existir, listar os comandos de validação e incluir exemplos de requisição/resposta ou capturas do Swagger para alterações na API. Não versione segredos, URLs de banco ou arquivos gerados em `target/`.
+
+## Fluxo de trabalho obrigatório
+
+1. Leia este arquivo, `CONTRIBUTING.md`, a issue relacionada e a documentação diretamente afetada antes de alterar o projeto.
+2. Delimite o objetivo e os arquivos necessários. Não amplie o escopo do pedido nem aproveite a tarefa para fazer melhorias adjacentes.
+3. Se surgir uma necessidade fora do escopo, registre-a separadamente e aguarde autorização.
+4. Use uma branch curta baseada em `main` e mantenha o PR focado em um único objetivo.
+5. Execute as validações adequadas e acompanhe os checks de CI até obter um estado conclusivo, quando houver acesso.
+6. Informe somente ações, testes e resultados que possam ser comprovados.
+7. Não faça merge, feche PRs, exclua branches ou altere serviços externos sem autorização explícita.
+
+## Skills disponíveis
+
+As skills locais ficam em `.agents/skills/`. Consulte a skill correspondente antes de executar a atividade:
+
+- `criar-issue`: redigir e criar issues seguindo as convenções do repositório.
+- `estilo-de-contribuicao`: escrever mensagens de commit e descrições de PR.
+- `commit-push-pr`: organizar commits, publicar branch e abrir PR quando solicitado.
+- `revisar-pr`: revisar PR somente em modo de leitura, sem publicar comentários nem aprovar.
+- `validar-e-acompanhar-ci`: escolher validações e acompanhar os checks de CI, investigando falhas.
+
+As instruções deste arquivo e de `CONTRIBUTING.md` prevalecem sobre orientações genéricas das skills. Em caso de conflito, siga as regras específicas deste repositório.
