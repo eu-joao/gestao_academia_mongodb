@@ -21,7 +21,7 @@ Evitar que uma atualização de cobrança sobrescreva silenciosamente uma altera
 
 ## Implementação
 
-A entidade `Cobranca` declara o campo `version` do tipo `Long), anotado com `@Version` e mapeado como não nulo. O provedor JPA utiliza esse campo para identificar atualizações concorrentes: uma operação baseada em uma versão desatualizada pode resultar em uma exceção de bloqueio otimista, em vez de substituir a alteração mais recente.
+A entidade `Cobranca` declara o campo `version` do tipo `Long`, anotado com `@Version` e mapeado como não nulo. O provedor JPA utiliza esse campo para identificar atualizações concorrentes: uma operação baseada em uma versão desatualizada pode resultar em uma exceção de bloqueio otimista, em vez de substituir a alteração mais recente.
 
 ## Resposta da API
 
