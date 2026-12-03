@@ -18,10 +18,10 @@
 - [x] Criar políticas para os perfis de administrador e aluno.
 - [x] Restringir os privilégios SQL de `anon`, `authenticated` e `PUBLIC`, inclusive `TRUNCATE` e privilégios padrão de objetos futuros.
 - [x] Testar os cenários de acesso de administrador, aluno e `anon`, além dos privilégios de tabela.
-- [x] Disponibilizar o script `database/rls.sql` no [PR #25](https://github.com/eu-joao/gestao_academia_mongodb/pull/25).
+- [x] Disponibilizar e integrar o script `database/rls.sql` pelo [PR #25](https://github.com/eu-joao/gestao_academia_mongodb/pull/25).
 - [ ] Confirmar o aceite do convite e verificar que o professor está com a função Developer.
 
-  **Situação:** o convite para o professor já foi enviado pelo Supabase. Falta confirmar o aceite e a função atribuída. O script foi aplicado e testado no projeto Supabase. O PR #25 continua aberto e ainda não foi integrado à `main`.
+  **Situação:** o script foi aplicado e testado no projeto Supabase, e o PR #25 já foi integrado à `main`. O convite para o professor foi enviado; falta confirmar o aceite e a função atribuída.
 
 ## 3. Criar o banco MongoDB e realizar a modelagem documental
 
@@ -29,7 +29,7 @@
 - [x] Documentar as decisões de modelagem em `docs/MODELO_DOCUMENTAL_MONGODB.md`.
 - [ ] Executar o script em um cluster MongoDB Atlas e validar a criação das coleções e as regras de validação.
 
-  **Situação:** implementação e documentação estão no [PR #30](https://github.com/eu-joao/gestao_academia_mongodb/pull/30), que permanece em espera. A execução real no Atlas ainda não foi confirmada.
+  **Situação:** implementação e documentação estão no [PR #30](https://github.com/eu-joao/gestao_academia_mongodb/pull/30), mantido em espera conforme decisão da equipe. A execução real no Atlas ainda não foi confirmada.
 
 ## 4. Pesquisar escalabilidade de bancos de dados
 
@@ -55,16 +55,18 @@
 
 ## 7. Implementar bloqueio otimista
 
-- [ ] Implementar bloqueio otimista nas entidades JPA aplicáveis, usando `@Version`.
+- [x] Implementar bloqueio otimista em `Cobranca` usando `@Version`.
+- [x] Tratar conflitos de versão com resposta HTTP 409.
 
-  **Situação:** a implementação está proposta no [PR #41](https://github.com/eu-joao/gestao_academia_mongodb/pull/41) e aguarda revisão e integração.
+  **Evidência:** implementação e testes integrados pelo [PR #41](https://github.com/eu-joao/gestao_academia_mongodb/pull/41), já integrado à `main`.
 
 ## 8. Criar a LLM Wiki
 
-- [ ] Criar a LLM Wiki com base na proposta de Karpathy e no padrão OKF.
-- [ ] Documentar e validar a organização e o fluxo de atualização da wiki.
+- [x] Criar a estrutura inicial da LLM Wiki com base na proposta de Karpathy e no padrão OKF.
+- [x] Documentar a organização da wiki e as instruções de ingestão, consulta e verificação.
+- [ ] Validar o fluxo de atualização na prática, atualizando um conceito a partir de uma fonte do projeto e conferindo referências, índice e histórico.
 
-  **Situação:** estrutura inicial implementada no [PR #42](https://github.com/eu-joao/gestao_academia_mongodb/pull/42), aguardando validação e integração.
+  **Situação:** estrutura e instruções integradas à `main` pelo [PR #42](https://github.com/eu-joao/gestao_academia_mongodb/pull/42). As páginas iniciais permanecem em estado `draft`; falta exercitar o fluxo de atualização e revisar o resultado.
 
 ---
 
