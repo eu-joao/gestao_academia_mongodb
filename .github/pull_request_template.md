@@ -1,31 +1,24 @@
-## Issue relacionada
+<!-- Exemplo de título: feat(auth): adiciona login -->
 
-<!-- Informe a issue, se existir. Ex.: Closes #123. -->
+## Issue
 
-## Objetivo
+Closes #
 
-<!-- Explique brevemente o que este PR resolve ou entrega. -->
+## Requisitos
 
-## Alterações
+<!-- Referencie requisitos ou critérios de aceite relacionados, quando existirem. -->
 
-<!-- Liste somente as mudanças efetivamente realizadas. -->
-
--
-
-## Escopo
-
-- [ ] As alterações estão limitadas ao objetivo deste PR.
-- [ ] Não foram incluídas melhorias ou refatorações não solicitadas.
-
-## Validação
-
-<!-- Informe os comandos executados e os resultados. Não marque verificações que não foram realizadas. -->
+## O que foi feito
 
 -
+
+## Como testar
+
+1.
 
 ## Checklist
 
-- [ ] A documentação foi atualizada quando necessário.
-- [ ] Não foram incluídos segredos, credenciais ou dados pessoais reais.
-- [ ] Os critérios de aceite relacionados foram considerados.
-- [ ] Os checks de CI foram consultados; pendências ou falhas estão descritas.
+- [ ] A branch está atualizada com a branch-base.
+- [ ] Os checks de CI aplicáveis foram aprovados.
+- [ ] A documentação foi atualizada, quando necessário.
+- [ ] Não foram incluídos arquivos ou alterações fora do escopo.
