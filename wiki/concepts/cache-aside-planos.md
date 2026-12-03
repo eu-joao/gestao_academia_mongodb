@@ -9,15 +9,18 @@ sources:
     title: "PlanoService"
 ---
 
-# Caso de uso
+# Cache-aside na consulta de planos
+
+
+## Caso de uso
 
 O método de consulta de um plano por identificador utiliza `@Cacheable` no cache `planos`, com a chave baseada no identificador do plano.
 
-# Invalidação
+## Invalidação
 
 As operações de atualização e exclusão utilizam `@CacheEvict` para invalidar a entrada correspondente e evitar que consultas posteriores dependam de um valor antigo.
 
-# Fluxo resumido
+## Fluxo resumido
 
 1. A API recebe uma consulta de plano por ID.
 2. O Spring verifica a entrada no Redis.
@@ -25,6 +28,6 @@ As operações de atualização e exclusão utilizam `@CacheEvict` para invalida
 4. Em caso de falta, o método consulta o banco e o resultado é armazenado.
 5. Atualizações e exclusões invalidam a entrada relacionada.
 
-# Fonte
+## Fonte
 
 - [PlanoService.java](../../src/main/java/br/edu/ifpb/academia/service/PlanoService.java)
