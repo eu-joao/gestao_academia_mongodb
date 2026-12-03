@@ -5,7 +5,7 @@ Campus Esperança
 Curso de Análise e Desenvolvimento de Sistemas
 
 Disciplina: Banco de dados II
-Grupo: Jhonata Leonardo da Silva, João Augusto Silva de Araújo, Miguel Rodrigo da Silva Normando, Samuel Cláudio Duarte Lima
+Grupo: Samuel Cláudio Duarte Lima, João Augusto Silva de Araújo, Jhonata Leonardo da silva, Miguel Rodrigo da Silva Normando
 
 ---
 
