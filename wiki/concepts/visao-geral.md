@@ -12,11 +12,14 @@ sources:
     title: "Minimundo V4"
 ---
 
-# Objetivo
+# Sistema de Gestão de Academia
+
+
+## Objetivo
 
 O projeto propõe um sistema centralizado para uma rede de academias. O escopo documentado abrange gestão financeira, controle de acesso físico e geração de fichas de treino personalizadas.
 
-# Capacidades previstas
+## Capacidades previstas
 
 - Gerenciar unidades e alunos.
 - Manter planos e contratos.
@@ -25,11 +28,11 @@ O projeto propõe um sistema centralizado para uma rede de academias. O escopo d
 - Controlar acesso às catracas conforme contrato e situação das cobranças.
 - Enviar notificações de vencimento e atraso.
 
-# Limites conhecidos
+## Limites conhecidos
 
 O minimundo exclui agendamentos, gestão de funcionários e modalidades online. Os requisitos documentam integrações com WhatsApp e catracas; a existência desses requisitos não comprova, por si só, que as integrações estejam implementadas.
 
-# Fontes
+## Fontes
 
 - [Documento de Requisitos](../../docs/REQUISITOS.md)
 - [Minimundo V4](../../docs/MINIMUNDO_V4.md)
