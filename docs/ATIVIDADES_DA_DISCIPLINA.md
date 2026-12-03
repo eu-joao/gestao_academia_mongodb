@@ -19,9 +19,9 @@
 - [x] Restringir os privilégios SQL de `anon`, `authenticated` e `PUBLIC`, inclusive `TRUNCATE` e privilégios padrão de objetos futuros.
 - [x] Testar os cenários de acesso de administrador, aluno e `anon`, além dos privilégios de tabela.
 - [x] Disponibilizar o script `database/rls.sql` no [PR #25](https://github.com/eu-joao/gestao_academia_mongodb/pull/25).
-- [ ] Confirmar que o professor foi incluído no projeto Supabase com a função Developer.
+- [ ] Confirmar o aceite do convite e verificar que o professor está com a função Developer.
 
-  **Situação:** o script foi aplicado e testado no projeto Supabase. O PR #25 continua aberto e ainda não foi integrado à `main`.
+  **Situação:** o convite para o professor já foi enviado pelo Supabase. Falta confirmar o aceite e a função atribuída. O script foi aplicado e testado no projeto Supabase. O PR #25 continua aberto e ainda não foi integrado à `main`.
 
 ## 3. Criar o banco MongoDB e realizar a modelagem documental
 
