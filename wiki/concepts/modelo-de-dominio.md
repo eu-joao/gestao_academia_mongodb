@@ -12,7 +12,10 @@ sources:
     title: "Documento de Requisitos"
 ---
 
-# Entidades principais
+# Modelo de domínio
+
+
+## Entidades principais
 
 - **Unidade:** unidade física pertencente à rede.
 - **Aluno:** pessoa cadastrada, com dados pessoais, físicos e perfil de treino.
@@ -25,7 +28,7 @@ sources:
 - **DiaTreinoExercicio:** associação contextual que registra séries, repetições e ordem.
 - **Treino ativo:** vínculo vigente entre aluno e programa de treino.
 
-# Regras documentadas
+## Regras documentadas
 
 - Um aluno pode ter apenas um contrato ativo por vez.
 - O cancelamento do contrato inativa o aluno.
@@ -34,10 +37,10 @@ sources:
 - Um aluno pode ter apenas um treino ativo.
 - Séries, repetições e ordem pertencem à associação entre exercício e dia de treino, não ao exercício global.
 
-# Relações
+## Relações
 
 O contrato relaciona aluno, plano e unidade. As cobranças pertencem ao contrato. O programa contém dias de treino, e cada dia associa exercícios por meio de `DiaTreinoExercicio`. O treino ativo relaciona aluno e programa.
 
-# Fonte
+## Fonte
 
 - [Minimundo V4](../../docs/MINIMUNDO_V4.md)
