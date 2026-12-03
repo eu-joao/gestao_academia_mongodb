@@ -12,9 +12,6 @@ sources:
     title: "Minimundo V4"
 ---
 
-# Sistema de Gestão de Academia
-
-
 ## Objetivo
 
 O projeto propõe um sistema centralizado para uma rede de academias. O escopo documentado abrange gestão financeira, controle de acesso físico e geração de fichas de treino personalizadas.
