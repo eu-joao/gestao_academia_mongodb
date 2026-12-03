@@ -136,8 +136,12 @@ alter default privileges for role postgres in schema public
   revoke all on sequences from anon, authenticated, public;
 alter default privileges for role postgres in schema public
   grant usage on sequences to authenticated;
+-- PostgreSQL concede EXECUTE a PUBLIC globalmente por padrão. Essa
+-- concessão não pode ser removida apenas com privilégios específicos do schema.
+alter default privileges for role postgres
+  revoke execute on functions from public;
 alter default privileges for role postgres in schema public
-  revoke execute on functions from anon, authenticated, public;
+  revoke execute on functions from anon, authenticated;
 
 
 -- -----------------------------------------------------------------------------
