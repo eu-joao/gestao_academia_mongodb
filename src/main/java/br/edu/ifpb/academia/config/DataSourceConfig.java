@@ -17,7 +17,12 @@ public class DataSourceConfig {
 
 	@Bean
 	DataSource dataSource(Environment environment) {
-		String connectionString = environment.getRequiredProperty("SUPABASE_DATABASE_URL");
+		String connectionString = environment.getProperty("SUPABASE_DATABASE_URL");
+		if (connectionString == null || connectionString.isBlank()) {
+			throw new IllegalStateException(
+					"Defina SUPABASE_DATABASE_URL no arquivo .env com a URI de conexão do PostgreSQL do Supabase");
+		}
+
 		URI connectionUri = parseConnectionUri(connectionString);
 		String[] credentials = parseCredentials(connectionUri);
 
