@@ -128,13 +128,16 @@ revoke all privileges on all sequences in schema public
 grant usage on all sequences in schema public to authenticated;
 
 -- Novos objetos criados pelo usuário postgres não recebem permissões amplas
--- automaticamente. Novas tabelas precisarão de RLS e GRANT explícitos.
+-- automaticamente. Novas tabelas precisarão de RLS e GRANT explícitos; novas
+-- funções só poderão ser chamadas pela API após EXECUTE explícito.
 alter default privileges for role postgres in schema public
   revoke all on tables from anon, authenticated, public;
 alter default privileges for role postgres in schema public
   revoke all on sequences from anon, authenticated, public;
 alter default privileges for role postgres in schema public
   grant usage on sequences to authenticated;
+alter default privileges for role postgres in schema public
+  revoke execute on functions from anon, authenticated, public;
 
 
 -- -----------------------------------------------------------------------------
