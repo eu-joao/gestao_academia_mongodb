@@ -80,7 +80,65 @@ alter table public.treino_ativo         enable row level security;
 
 
 -- -----------------------------------------------------------------------------
--- 3. Limpeza de políticas anteriores (torna o script idempotente)
+-- 3. Privilégios da Data API
+--    RLS filtra linhas; GRANT/REVOKE controla quais operações cada papel pode
+--    tentar executar. Sem esta etapa, TRUNCATE e outros privilégios não passam
+--    pelas políticas RLS.
+-- -----------------------------------------------------------------------------
+
+-- Remove privilégios amplos existentes, inclusive os concedidos a PUBLIC.
+revoke all privileges on all tables in schema public
+  from anon, authenticated, public;
+
+-- Usuários autenticados podem consultar; as políticas RLS limitam as linhas.
+grant select on table
+  public.unidade,
+  public.aluno,
+  public.plano,
+  public.programa_treino,
+  public.dia_treino,
+  public.exercicio,
+  public.dia_treino_exercicio,
+  public.contrato,
+  public.cobranca,
+  public.treino_ativo
+to authenticated;
+
+-- Operações administrativas. As políticas RLS exigem app_metadata.role=admin.
+grant insert, update on table
+  public.unidade,
+  public.aluno,
+  public.dia_treino,
+  public.exercicio,
+  public.dia_treino_exercicio,
+  public.contrato,
+  public.cobranca,
+  public.treino_ativo
+to authenticated;
+
+-- Exclusão somente do catálogo configurável de exercícios.
+grant delete on table
+  public.exercicio,
+  public.dia_treino_exercicio
+to authenticated;
+
+-- Sequências: anon não recebe acesso; authenticated usa IDs gerados nos INSERTs.
+revoke all privileges on all sequences in schema public
+  from anon, authenticated, public;
+grant usage on all sequences in schema public to authenticated;
+
+-- Novos objetos criados pelo usuário postgres não recebem permissões amplas
+-- automaticamente. Novas tabelas precisarão de RLS e GRANT explícitos.
+alter default privileges for role postgres in schema public
+  revoke all on tables from anon, authenticated, public;
+alter default privileges for role postgres in schema public
+  revoke all on sequences from anon, authenticated, public;
+alter default privileges for role postgres in schema public
+  grant usage on sequences to authenticated;
+
+
+-- -----------------------------------------------------------------------------
+-- 4. Limpeza de políticas anteriores (torna o script idempotente)
 -- -----------------------------------------------------------------------------
 drop policy if exists "Administradores podem gerenciar alunos" on public.aluno;
 drop policy if exists "Administradores podem ver todos os alunos" on public.aluno;
@@ -132,7 +190,7 @@ drop policy if exists treino_ativo_proprio_select        on public.treino_ativo;
 
 
 -- -----------------------------------------------------------------------------
--- 4. Políticas
+-- 5. Políticas
 --    (select public.is_admin()) em subselect: o Postgres avalia uma vez por
 --    consulta em vez de uma vez por linha.
 -- -----------------------------------------------------------------------------
@@ -286,7 +344,7 @@ create policy treino_ativo_proprio_select on public.treino_ativo
 
 
 -- -----------------------------------------------------------------------------
--- 5. Índices nas chaves estrangeiras usadas pelas políticas
+-- 6. Índices nas chaves estrangeiras usadas pelas políticas
 --    (o Hibernate não cria índice em FK no PostgreSQL)
 -- -----------------------------------------------------------------------------
 create index if not exists idx_contrato_aluno_id      on public.contrato (aluno_id);
