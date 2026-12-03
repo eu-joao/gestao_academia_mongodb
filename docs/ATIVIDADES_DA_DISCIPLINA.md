@@ -64,6 +64,8 @@
 - [ ] Criar a LLM Wiki com base na proposta de Karpathy e no padrão OKF.
 - [ ] Documentar e validar a organização e o fluxo de atualização da wiki.
 
+  **Situação:** estrutura inicial implementada no [PR #42](https://github.com/eu-joao/gestao_academia_mongodb/pull/42), aguardando validação e integração.
+
 ---
 
 ## Critério de atualização
