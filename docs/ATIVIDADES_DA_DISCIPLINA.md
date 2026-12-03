@@ -49,9 +49,9 @@
 
 - [x] Implementar a configuração S3 para comunicação com o Supabase Storage.
 - [x] Implementar o serviço de upload e o endpoint `POST /alunos/{id}/foto`.
-- [ ] Validar o envio de arquivo no bucket real e concluir a revisão da [issue #23](https://github.com/eu-joao/gestao_academia_mongodb/issues/23).
+- [x] Validar o envio de arquivo no bucket real pelo endpoint `POST /alunos/{id}/foto`.
 
-  **Evidências:** `S3Config.java`, `StorageService.java` e `AlunoController.java`.
+  **Evidências:** `S3Config.java`, `StorageService.java` e `AlunoController.java`. O upload foi validado no bucket real: o endpoint retornou HTTP 200, os logs do Supabase registraram `uploadType: s3` e o webhook `ObjectCreated:Post` foi concluído. O campo `foto_url` também foi atualizado no PostgreSQL.
 
 ## 7. Implementar bloqueio otimista e estratégia de disponibilidade/baixa latência
 
