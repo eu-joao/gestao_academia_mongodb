@@ -1,31 +1,28 @@
 ---
 name: Issue
-about: Registrar um problema, uma tarefa ou uma melhoria do projeto
-title: ""
-labels: []
-assignees: []
+about: Relate um problema, uma melhoria ou uma tarefa
 ---
 
-## Objetivo
+<!-- Use um título conciso que resuma o problema ou a sugestão. -->
 
-<!-- Descreva o problema ou o resultado que precisa ser alcançado. -->
-
-## Contexto
-
-<!-- Inclua apenas informações necessárias para entender a solicitação. -->
+## Descrição
+<!-- Explique o contexto, o problema e o resultado esperado. -->
 
 ## Escopo
-
-<!-- Delimite o que deve ser alterado. Registre itens fora do escopo quando necessário. -->
+<!-- Marque as áreas afetadas. -->
+- [ ] Backend
+- [ ] Frontend/Web
+- [ ] Mobile
+- [ ] Infraestrutura/CI/CD
+- [ ] Documentação
+- [ ] Testes
+- [ ] Outro
 
 ## Critérios de aceite
-
-- [ ] <!-- Resultado observável que define a conclusão. -->
+<!-- Descreva resultados observáveis que indiquem a conclusão. -->
 
 ## Validação
+<!-- Informe testes ou verificações relevantes, quando aplicável. -->
 
-<!-- Informe verificações relevantes, se já forem conhecidas. -->
-
-## Referências
-
-<!-- Relacione documentos, requisitos ou dependências relevantes. -->
+## Anexos
+<!-- Inclua arquivos, logs ou capturas que ajudem a entender a issue. -->
