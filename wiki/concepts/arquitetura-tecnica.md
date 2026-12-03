@@ -15,9 +15,6 @@ sources:
     title: "Serviço de armazenamento"
 ---
 
-# Arquitetura técnica
-
-
 ## Componentes identificados
 
 - **Aplicação:** API desenvolvida em Java 17 com Spring Boot.
