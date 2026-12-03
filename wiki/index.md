@@ -4,9 +4,6 @@ title: "LLM Wiki — Sistema de Gestão de Academia"
 description: "Conhecimento estruturado do projeto, derivado de documentos e código-fonte."
 ---
 
-# LLM Wiki — Sistema de Gestão de Academia
-
-
 ## Visão geral
 
 Wiki mantida por agentes e revisável pela equipe. As fontes originais permanecem nos documentos e no código do repositório; esta pasta reúne sínteses relacionadas e rastreáveis.
