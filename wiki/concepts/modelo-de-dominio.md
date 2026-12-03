@@ -12,9 +12,6 @@ sources:
     title: "Documento de Requisitos"
 ---
 
-# Modelo de domínio
-
-
 ## Entidades principais
 
 - **Unidade:** unidade física pertencente à rede.
