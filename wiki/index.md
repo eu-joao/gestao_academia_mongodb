@@ -15,6 +15,7 @@ Wiki mantida por agentes e revisável pela equipe. As fontes originais permanece
 - [Arquitetura técnica](concepts/arquitetura-tecnica.md) — tecnologias e responsabilidades identificadas na implementação.
 - [Cache-aside de planos](concepts/cache-aside-planos.md) — uso do Redis no endpoint de consulta de planos.
 - [Armazenamento de fotos](concepts/armazenamento-fotos.md) — integração S3 com Supabase Storage.
+- [Bloqueio otimista de cobranças](concepts/bloqueio-otimista-cobrancas.md) — controle de concorrência e tratamento de conflitos na API.
 
 ## Operação da wiki
 
