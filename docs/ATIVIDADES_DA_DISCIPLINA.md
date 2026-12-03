@@ -8,8 +8,8 @@
 ## 1. Definir projeto, equipe e banco de dados relacional
 
 - [x] Definir o Sistema de Gestão de Academia como projeto.
+- [x] Confirmar a composição da equipe nos documentos: Jhonata Leonardo da Silva, João Augusto Silva de Araújo, Miguel Rodrigo da Silva Normando e Samuel Cláudio Duarte Lima.
 - [x] Criar o banco PostgreSQL no Supabase.
-- [ ] Conferir e uniformizar a composição da equipe em `docs/REQUISITOS.md` e `docs/MINIMUNDO_V4.md`, que atualmente apresentam listas diferentes de integrantes.
 
 ## 2. Configurar o Supabase e entregar o script de RLS
 
