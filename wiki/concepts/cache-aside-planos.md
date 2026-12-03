@@ -9,9 +9,6 @@ sources:
     title: "PlanoService"
 ---
 
-# Cache-aside na consulta de planos
-
-
 ## Caso de uso
 
 O método de consulta de um plano por identificador utiliza `@Cacheable` no cache `planos`, com a chave baseada no identificador do plano.
