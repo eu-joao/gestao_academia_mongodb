@@ -53,13 +53,11 @@
 
   **Evidências:** `S3Config.java`, `StorageService.java` e `AlunoController.java`. O upload foi validado no bucket real: o endpoint retornou HTTP 200, os logs do Supabase registraram `uploadType: s3` e o webhook `ObjectCreated:Post` foi concluído. O campo `foto_url` também foi atualizado no PostgreSQL.
 
-## 7. Implementar bloqueio otimista e estratégia de disponibilidade/baixa latência
+## 7. Implementar bloqueio otimista
 
-- [x] Utilizar cache Redis para reduzir a latência de consultas de planos.
 - [ ] Implementar bloqueio otimista nas entidades JPA aplicáveis, usando `@Version`.
-- [ ] Definir e validar a estratégia de disponibilidade e baixa latência solicitada na atividade.
 
-  **Situação:** não foi encontrada implementação de `@Version` nas entidades JPA atuais.
+  **Situação:** a implementação está proposta no [PR #41](https://github.com/eu-joao/gestao_academia_mongodb/pull/41) e aguarda revisão e integração.
 
 ## 8. Criar a LLM Wiki
 
