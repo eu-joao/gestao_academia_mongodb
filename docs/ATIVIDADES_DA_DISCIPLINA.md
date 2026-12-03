@@ -33,8 +33,10 @@
 
 ## 4. Pesquisar escalabilidade de bancos de dados
 
-- [ ] Pesquisar o conteúdo solicitado sobre escalabilidade de bancos de dados.
-- [ ] Preparar e entregar a apresentação da pesquisa.
+- [x] Pesquisar o conteúdo solicitado sobre escalabilidade de bancos de dados.
+- [x] Preparar e entregar a apresentação da pesquisa.
+
+  **Apresentação:** [Escalabilidade de Banco de Dados — visualizar no Canva](https://www.canva.com/d/dwwJnNHuj0_t91t).
 
 ## 5. Implementar cache-aside em um endpoint
 
