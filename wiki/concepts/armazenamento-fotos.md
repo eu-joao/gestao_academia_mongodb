@@ -15,9 +15,6 @@ sources:
     title: "Controlador de alunos"
 ---
 
-# Armazenamento de fotos de alunos
-
-
 ## Fluxo
 
 O endpoint `POST /alunos/{id}/foto` recebe a imagem e delega o armazenamento ao serviço S3. O objeto é enviado ao bucket configurado no Supabase Storage, e a chave do objeto é registrada no campo `foto_url` do aluno.
