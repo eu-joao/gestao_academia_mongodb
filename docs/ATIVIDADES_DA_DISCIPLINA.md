@@ -64,9 +64,9 @@
 
 - [x] Criar a estrutura inicial da LLM Wiki com base na proposta de Karpathy e no padrão OKF.
 - [x] Documentar a organização da wiki e as instruções de ingestão, consulta e verificação.
-- [ ] Validar o fluxo de atualização na prática, atualizando um conceito a partir de uma fonte do projeto e conferindo referências, índice e histórico.
+- [x] Validar o fluxo de atualização na prática, atualizando um conceito a partir de uma fonte do projeto e conferindo referências, índice e histórico.
 
-  **Situação:** estrutura e instruções integradas à `main` pelo [PR #42](https://github.com/eu-joao/gestao_academia_mongodb/pull/42). As páginas iniciais permanecem em estado `draft`; falta exercitar o fluxo de atualização e revisar o resultado.
+  **Situação:** estrutura inicial integrada à `main` pelo [PR #42](https://github.com/eu-joao/gestao_academia_mongodb/pull/42). O fluxo de ingestão, atualização do índice e registro no histórico foi exercitado e integrado pelo [PR #43](https://github.com/eu-joao/gestao_academia_mongodb/pull/43). A consulta de verificação também foi executada; as páginas iniciais permanecem em estado `draft` para revisão.
 
 ---
 
