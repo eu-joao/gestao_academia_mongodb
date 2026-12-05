@@ -17,3 +17,11 @@ Utiliza PostgreSQL/Supabase, Redis e Supabase Storage via S3.
 ## Contribuição
 
 Siga as convenções e os procedimentos definidos em `CONTRIBUTING.md`.
+
+## Escrita
+- A primeira frase responde ou diz o problema.
+- Frases completas e curtas; cada uma traz algo novo.
+- Palavras comuns; sem siglas inventadas.
+- Diga o porquê e não repita o que o diff mostra.
+- Não afirme o que não verificou.
+- Para docs, issues, PRs e commits, use a skill escrita-clara.
