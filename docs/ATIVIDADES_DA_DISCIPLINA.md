@@ -29,7 +29,7 @@
 - [x] Executar o script em um contêiner `mongo:8` no GitHub Codespaces e validar a rejeição de documentos inválidos e duplicados.
 - [x] Executar o script em um cluster MongoDB Atlas e validar a criação das coleções e as regras de validação.
 
-  **Situação:** implementação e documentação estão no [PR #30](https://github.com/eu-joao/gestao_academia_mongodb/pull/30), que permanece aberto para revisão. No teste em Codespaces, o script executou até o fim após a troca de `assert.eq` por `assert.strictEqual`; um aluno sem campos obrigatórios foi rejeitado pela validação e um aluno duplicado foi rejeitado por índice único. O script também foi executado com sucesso em um cluster MongoDB Atlas, onde as duas rejeições se repetiram.
+  **Situação:** implementação e documentação integradas à `main` pelo [PR #30](https://github.com/eu-joao/gestao_academia_mongodb/pull/30). O script foi executado com sucesso no Codespaces e no MongoDB Atlas. Nos dois ambientes, um aluno sem campos obrigatórios foi rejeitado pela validação e uma tentativa de duplicar CPF/e-mail foi rejeitada por índice único.
 
 ## 4. Pesquisar escalabilidade de bancos de dados
 
