@@ -1,0 +1,23 @@
+---
+okf_version: "0.3"
+title: "LLM Wiki — Sistema de Gestão de Academia"
+description: "Conhecimento estruturado do projeto, derivado de documentos e código-fonte."
+---
+
+## Visão geral
+
+Wiki mantida por agentes e revisável pela equipe. As fontes originais permanecem nos documentos e no código do repositório; esta pasta reúne sínteses relacionadas e rastreáveis.
+
+## Conceitos
+
+- [Visão geral do sistema](concepts/visao-geral.md) — objetivo, escopo e principais capacidades.
+- [Modelo de domínio](concepts/modelo-de-dominio.md) — entidades e relações centrais descritas no minimundo.
+- [Arquitetura técnica](concepts/arquitetura-tecnica.md) — tecnologias e responsabilidades identificadas na implementação.
+- [Cache-aside de planos](concepts/cache-aside-planos.md) — uso do Redis no endpoint de consulta de planos.
+- [Armazenamento de fotos](concepts/armazenamento-fotos.md) — integração S3 com Supabase Storage.
+- [Bloqueio otimista de cobranças](concepts/bloqueio-otimista-cobrancas.md) — controle de concorrência e tratamento de conflitos na API.
+
+## Operação da wiki
+
+- [Instruções para agentes](AGENTS.md) — regras de ingestão, consulta e verificação.
+- [Histórico](log.md) — registro cronológico das alterações da wiki.

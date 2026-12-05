@@ -3,6 +3,8 @@ package br.edu.ifpb.academia.exception;
 import java.util.List;
 import java.util.Map;
 
+import jakarta.persistence.OptimisticLockException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -22,6 +24,13 @@ public class GlobalExceptionHandler {
 	@ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
 	public Map<String, String> handleRegra(RegraDeNegocioException exception) {
 		return Map.of("erro", exception.getMessage());
+	}
+
+	@ExceptionHandler({OptimisticLockException.class, OptimisticLockingFailureException.class})
+	@ResponseStatus(HttpStatus.CONFLICT)
+	public Map<String, String> handleBloqueioOtimista(RuntimeException exception) {
+		return Map.of("erro",
+				"O registro foi alterado por outra operação. Atualize os dados e tente novamente.");
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)

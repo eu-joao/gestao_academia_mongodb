@@ -1,14 +1,14 @@
-# Documento de Requisitos 
+# Documento de Requisitos
 
 **Projeto:** Sistema de Gestão de Academia
 
-**Autores:** Samuel Cláudio Duarte Lima, João Augusto Silva de Araújo, Arley Andrey Alves Pereira, Miguel Rodrigo da Silva Normando
+**Autores:** Jhonata Leonardo da Silva, João Augusto Silva de Araújo, Miguel Rodrigo da Silva Normando e Samuel Cláudio Duarte Lima
 
 **Instituição:** Instituto Federal de Educação, Ciência e Tecnologia da Paraíba — Campus Esperança
 
 ---
 
-## Requisitos Funcionais 
+## Requisitos Funcionais
 
 | ID | Requisito | Descrição |
 |----|-----------|-----------|
@@ -35,7 +35,7 @@
 
 ---
 
-## Requisitos Não-Funcionais 
+## Requisitos Não-Funcionais
 
 | ID | Requisito | Descrição |
 |----|-----------|-----------|
@@ -48,7 +48,7 @@
 
 ---
 
-## Glossário 
+## Glossário
 
 | Termo | Definição |
 |-------|-----------|
