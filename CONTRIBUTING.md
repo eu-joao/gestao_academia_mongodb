@@ -64,17 +64,16 @@ Para alterações que afetem compilação e empacotamento, use:
 
 Consulte `AGENTS.md` e as skills de validação antes de escolher verificações adicionais. Não execute testes que dependam de serviços externos sem confirmar a disponibilidade e o impacto.
 
-## Issues e prioridades
+## Triagem de issues
 
-- Descreva o problema ou resultado esperado de forma verificável.
-- Use os templates existentes, se houver.
-- Não invente requisitos, critérios de aceite, responsáveis ou dependências.
-- Quando os labels de prioridade estiverem disponíveis no repositório, use um único nível:
-  - `P1`: importante e urgente.
-  - `P2`: importante, mas não urgente.
-  - `P3`: urgente, mas não importante.
-  - `P4`: nem importante nem urgente.
-- A prioridade não autoriza implementação automática nem amplia o escopo da issue.
+Use a matriz de Eisenhower para avaliar a importância e a urgência de cada issue. Atribua um único label de prioridade:
+
+- `P1` (`#DC4C3E`) — Q1: importante e urgente; fazer agora.
+- `P2` (`#C77100`) — Q2: importante, mas não urgente; planejar.
+- `P3` (`#4180FF`) — Q3: urgente, mas não importante; delegar.
+- `P4` (`#999999`) — Q4: nem importante nem urgente; reconsiderar ou eliminar.
+
+Combine o label de prioridade com os labels de tipo pertinentes, como `bug`, `enhancement` ou `documentation`. A prioridade organiza a fila de trabalho, mas não autoriza implementação automática nem amplia o escopo da issue.
 
 ## Skills para automação do fluxo
 
