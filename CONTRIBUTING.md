@@ -74,6 +74,7 @@ Use a matriz de Eisenhower para avaliar a importância e a urgência de cada iss
 - `P4` (`#999999`) — Q4: nem importante nem urgente; reconsiderar ou eliminar.
 
 Combine o label de prioridade com os labels de tipo pertinentes, como `bug`, `enhancement` ou `documentation`. A prioridade organiza a fila de trabalho, mas não autoriza implementação automática nem amplia o escopo da issue.
+
 ## Skills para automação do fluxo
 
 As skills em `.agents/skills/` descrevem os procedimentos para criação de issues, contribuição, commits e PRs, revisão e acompanhamento da CI. Consulte a skill correspondente antes de executar essas atividades.
