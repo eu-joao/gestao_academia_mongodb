@@ -19,9 +19,8 @@
 - [x] Restringir os privilégios SQL de `anon`, `authenticated` e `PUBLIC`, inclusive `TRUNCATE` e privilégios padrão de objetos futuros.
 - [x] Testar os cenários de acesso de administrador, aluno e `anon`, além dos privilégios de tabela.
 - [x] Disponibilizar e integrar o script `database/rls.sql` pelo [PR #25](https://github.com/eu-joao/gestao_academia_mongodb/pull/25).
-- [ ] Confirmar o aceite do convite e verificar que o professor está com a função Developer.
 
-  **Situação:** o script foi aplicado e testado no projeto Supabase, e o PR #25 já foi integrado à `main`. O convite para o professor foi enviado; falta confirmar o aceite e a função atribuída.
+  **Situação:** o script foi aplicado e testado no projeto Supabase, e o PR #25 já foi integrado à `main`. A etapa de aceite do convite do professor depende de uma ação externa e não faz parte das entregas pendentes sob responsabilidade da equipe.
 
 ## 3. Criar o banco MongoDB e realizar a modelagem documental
 
@@ -30,7 +29,7 @@
 - [x] Executar o script em um contêiner `mongo:8` no GitHub Codespaces e validar a rejeição de documentos inválidos e duplicados.
 - [x] Executar o script em um cluster MongoDB Atlas e validar a criação das coleções e as regras de validação.
 
-  **Situação:** implementação e documentação estão no [PR #30](https://github.com/eu-joao/gestao_academia_mongodb/pull/30), mantido em espera conforme decisão da equipe. No teste em Codespaces, o script executou até o fim após a troca de `assert.eq` por `assert.strictEqual`; um aluno sem campos obrigatórios foi rejeitado pela validação e um aluno duplicado foi rejeitado por índice único. O script também foi executado com sucesso em um cluster MongoDB Atlas, onde as duas rejeições se repetiram.
+  **Situação:** implementação e documentação estão no [PR #30](https://github.com/eu-joao/gestao_academia_mongodb/pull/30), que permanece aberto para revisão. No teste em Codespaces, o script executou até o fim após a troca de `assert.eq` por `assert.strictEqual`; um aluno sem campos obrigatórios foi rejeitado pela validação e um aluno duplicado foi rejeitado por índice único. O script também foi executado com sucesso em um cluster MongoDB Atlas, onde as duas rejeições se repetiram.
 
 ## 4. Pesquisar escalabilidade de bancos de dados
 
