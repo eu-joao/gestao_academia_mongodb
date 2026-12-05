@@ -391,10 +391,10 @@ for (const [collectionName, documento] of exemplos) {
     );
 }
 
-assert.eq(1, academia.alunos.countDocuments({ _id: ids.aluno }));
-assert.eq(3, academia.programasTreino.findOne({ _id: ids.programa }).dias.length);
-assert.eq(1, academia.cobrancas.countDocuments({ contratoId: ids.contrato }));
-assert.eq(
+assert.strictEqual(1, academia.alunos.countDocuments({ _id: ids.aluno }));
+assert.strictEqual(3, academia.programasTreino.findOne({ _id: ids.programa }).dias.length);
+assert.strictEqual(1, academia.cobrancas.countDocuments({ contratoId: ids.contrato }));
+assert.strictEqual(
     1,
     academia.treinosAtivos.countDocuments({ alunoId: ids.aluno, status: "ATIVO" })
 );
