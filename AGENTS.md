@@ -19,6 +19,7 @@ Utiliza PostgreSQL/Supabase, Redis e Supabase Storage via S3.
 Siga as convenções e os procedimentos definidos em `CONTRIBUTING.md`.
 
 ## Escrita
+
 - A primeira frase responde ou diz o problema.
 - Frases completas e curtas; cada uma traz algo novo.
 - Palavras comuns; sem siglas inventadas.
