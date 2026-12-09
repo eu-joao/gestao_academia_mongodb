@@ -6,7 +6,7 @@
 - Testes ficam em `src/test/java`, seguindo a mesma estrutura de pacotes.
 - Documentação e materiais acadêmicos ficam em `docs/`.
 - Scripts e artefatos de banco ficam em seus diretórios específicos, como `database/`.
-- Instruções para agentes ficam em `AGENTS.md` e skills em `.agents/skills/`.
+- Instruções para agentes ficam em `AGENTS.md`.
 
 ## Escopo das alterações
 
@@ -62,7 +62,7 @@ Para alterações que afetem compilação e empacotamento, use:
 ./mvnw clean package
 ```
 
-Consulte `AGENTS.md` e as skills de validação antes de escolher verificações adicionais. Não execute testes que dependam de serviços externos sem confirmar a disponibilidade e o impacto.
+Consulte `AGENTS.md` antes de escolher verificações adicionais. Não execute testes que dependam de serviços externos sem confirmar a disponibilidade e o impacto.
 
 ## Triagem de issues
 
@@ -74,7 +74,3 @@ Use a matriz de Eisenhower para avaliar a importância e a urgência de cada iss
 - `P4` (`#999999`) — Q4: nem importante nem urgente; reconsiderar ou eliminar.
 
 Combine o label de prioridade com os labels de tipo pertinentes, como `bug`, `enhancement` ou `documentation`. A prioridade organiza a fila de trabalho, mas não autoriza implementação automática nem amplia o escopo da issue.
-
-## Skills para automação do fluxo
-
-As skills em `.agents/skills/` descrevem os procedimentos para criação de issues, contribuição, commits e PRs, revisão e acompanhamento da CI. Consulte a skill correspondente antes de executar essas atividades.
