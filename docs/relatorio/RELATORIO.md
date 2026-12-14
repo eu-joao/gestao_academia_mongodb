@@ -59,8 +59,9 @@ Observações sobre os registros:
 - Quase todos os commits estão na conta `eu-joao`, o que concentra a autoria e dificulta separar a contribuição individual.
 - A conta `GhostPython297` é de João e aparece em um único commit de migração.
 - `Copilot` e `Mistral Vibe` são ferramentas, não integrantes.
-- A revisão dos pull requests era feita por quem publicava ou por um colega quando solicitado, sem revisão formal registrada.
-- O Notion mostra apenas João entre os usuários visíveis. As tarefas de outros integrantes aparecem como identificadores sem nome acessível.
+- A revisão dos pull requests era feita por quem publicava ou por um colega quando solicitado. No GitHub, os 13 comentários de conversa, os 15 comentários em linhas e as seis revisões registradas são de João; não há aprovação de outro integrante. Em 21/09/2026, João pediu no Notion que a equipe revisasse a documentação transferida, e não há resposta registrada.
+- O Notion mostra apenas João entre os usuários visíveis. As tarefas de outros integrantes aparecem como identificadores sem nome acessível, e o comentário de Jhonata na tarefa de cache confirma o identificador dele.
+- O acervo do Notion está arquivado em modo somente leitura desde 27/10/2026, quando as tarefas passaram para as issues do GitHub. Por isso o status das tarefas está atrasado.
 - A planilha de fontes está em [Papéis e fontes](papeis-e-fontes.md).
 
 ### 3.1 Linha do tempo
@@ -72,6 +73,7 @@ Observações sobre os registros:
 | 25/11/2026 | Object Store com S3 integrado | PR #32 |
 | 28/11/2026 | Validação Maven centralizada no CI | PR #28 |
 | 03/12/2026 | RLS integrado, bloqueio otimista e wiki criada | PRs #25, #41 e #42 |
+| 03/12/2026 | Modelagem MongoDB pausada para preservar o minimundo | Comentário no PR #30 |
 | 04/12/2026 | Validação da atualização da wiki | PR #43 |
 | 05/12/2026 | Checklist da disciplina e MongoDB integrado | PRs #37 e #30 |
 | 14/12/2026 | Auditoria de evidências, testes novos e relatório | Commits locais |
@@ -84,7 +86,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **O que foi entregue.** O minimundo, os requisitos e os diagramas definem o sistema de gestão de academia, com alunos, planos, contratos, cobranças, treinos e controle de acesso. O banco relacional roda no PostgreSQL do Supabase.
 
-**Decisões e justificativa.** A base é centralizada para todas as unidades, como pede o RNF03. O modelo separa catálogo, vínculos e registros financeiros. O controle de acesso usa contrato ativo e cobrança em atraso, com carência de dois dias, conforme o minimundo.
+**Decisões e justificativa.** A base é centralizada para todas as unidades, como pede o RNF03. O modelo separa catálogo, vínculos e registros financeiros. O controle de acesso usa contrato ativo e cobrança em atraso, com carência de dois dias, conforme o minimundo. A conversão dos diagramas para Mermaid e a configuração do Codespaces foram avaliadas nos PRs #19 e #29, mas foram fechadas sem integração por serem opcionais e não exigidas pela disciplina. Os diagramas originais do BRModelo seguiram como referência.
 
 **Evidências.** `docs/MINIMUNDO_V4.md`, `docs/REQUISITOS.md`, `docs/DIAGRAMAS.md`, `docs/DIAGRAMA_CONCEITUAL.png` e `docs/MODELO_LOGICO.png`.
 
@@ -96,9 +98,9 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **O que foi entregue.** O script `database/rls.sql` ativa RLS em 10 tabelas, cria 32 políticas e remove privilégios amplos de `anon`, `authenticated` e `public`.
 
-**Decisões e justificativa.** As políticas separam administrador, aluno e acesso anônimo. O aluno vê apenas os próprios dados e o catálogo. O administrador vê todos os registros. O script é idempotente para poder ser reaplicado.
+**Decisões e justificativa.** As políticas separam administrador, aluno e acesso anônimo. O aluno vê apenas os próprios dados e o catálogo. O administrador vê todos os registros. O script é idempotente para poder ser reaplicado. As políticas valem para a Data API/PostgREST. A API Spring conecta como `postgres`, que ignora o RLS, então essa proteção não se aplica às consultas feitas pela aplicação.
 
-**Evidências.** `database/rls.sql` e PR #25. Em 14/12/2026, os acessos foram testados no projeto ativo: `anon` recebeu `permission denied`; o aluno viu 1 aluno, 1 contrato, 1 cobrança e 1 treino; o administrador viu 11 alunos, 9 contratos, 9 cobranças, 11 treinos e 6 unidades. O aluno não conseguiu atualizar o próprio registro e o administrador conseguiu. O Security Advisor não retornou alertas.
+**Evidências.** `database/rls.sql` e PR #25. Em 14/12/2026, os acessos foram testados no projeto ativo: `anon` recebeu `permission denied`; o aluno viu 1 aluno, 1 contrato, 1 cobrança e 1 treino; o administrador viu 11 alunos, 9 contratos, 9 cobranças, 11 treinos e 6 unidades. O aluno não conseguiu atualizar o próprio registro e o administrador conseguiu. O Security Advisor não retornou alertas. O comentário de reteste no PR #25 registrou ainda a revogação do `TRUNCATE` para a Data API, a reexecução do script sem erro e a manutenção das contagens de registros. Os testes de autorização usaram claims JWT simuladas no PostgreSQL, não sessões reais pela Data API.
 
 **Papel da equipe.** Script e PR por João.
 
@@ -110,7 +112,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Decisões e justificativa.** A modelagem agrupa os dados conforme a leitura predominante, usa validação no banco para impedir documento incompleto e índices únicos para CPF e e-mail. Essa escolha reduz junções e mantém regras perto do dado.
 
-**Evidências.** `database/mongodb/modelagem.js`, `docs/MODELO_DOCUMENTAL_MONGODB.md` e PR #30. O PR registra execução em contêiner `mongo:8` no Codespaces e no MongoDB Atlas, com rejeição de documento inválido e de duplicidade.
+**Evidências.** `database/mongodb/modelagem.js`, `docs/MODELO_DOCUMENTAL_MONGODB.md` e PR #30. O PR registra execução em contêiner `mongo:8` no Codespaces e no MongoDB Atlas, com rejeição de documento inválido e de duplicidade. Um comentário de 03/12/2026 pausou a proposta para preservar o minimundo; o PR foi integrado em 05/12/2026.
 
 **Papel da equipe.** Modelagem e PR por João. A execução foi registrada no PR.
 
@@ -134,7 +136,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Decisões e justificativa.** A leitura por chave primária é pequena e repetida, então o cache reduz ida ao banco sem mudar o contrato da API. O TTL limita dados desatualizados. Desde 14/12/2026, uma falha do Redis é registrada e a leitura segue para o banco, com tempo limite de 2 segundos, para não derrubar o endpoint.
 
-**Evidências.** `PlanoService.java`, `CacheConfig.java`, `application.properties`, `PlanoCacheTest` e `PlanoCacheDegradacaoTest`.
+**Evidências.** `PlanoService.java`, `CacheConfig.java`, `application.properties`, `PlanoCacheTest` e `PlanoCacheDegradacaoTest`. Na tarefa do Notion, Jhonata registrou a conclusão e a remoção da pasta `target` do versionamento.
 
 **Papel da equipe.** Implementação inicial por Jhonata no commit `fc158aa`, com ajustes posteriores de João.
 
@@ -144,9 +146,9 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **O que foi entregue.** `POST /alunos/{id}/foto` envia a imagem para o bucket privado `meus-arquivos` e grava a chave do objeto em `aluno.foto_url`.
 
-**Decisões e justificativa.** O cliente S3 usa `forcePathStyle`, necessário no Supabase. A chave mistura pasta, UUID e extensão, o que evita colisão e não expõe o nome original. O bucket é privado. O nome do campo `foto_url` não corresponde ao conteúdo, que é uma chave, e isso vale como ponto de atenção.
+**Decisões e justificativa.** O cliente S3 usa `forcePathStyle`, necessário no Supabase. A chave mistura pasta, UUID e extensão, o que evita colisão e não expõe o nome original. O bucket é privado. O nome do campo `foto_url` não corresponde ao conteúdo, que é uma chave, e isso vale como ponto de atenção. Depois do merge do PR #32, identificou-se que credenciais do Storage haviam sido publicadas em `application.properties`. O PR #36 removeu os valores do arquivo versionado e passou a usar variáveis de ambiente. Como os valores ficaram no histórico do Git, a remoção não substitui a rotação das chaves; na auditoria de 14/12/2026, as chaves antigas já não eram aceitas e haviam sido substituídas.
 
-**Evidências.** `S3Config.java`, `StorageService.java`, `AlunoController.java`, PR #32 e `StorageServiceTest`. Em 14/12/2026, o cliente S3 do projeto listou, enviou, leu e excluiu um objeto temporário. O bucket tem dois objetos em `fotos-alunos`, e um deles corresponde ao `foto_url` de um aluno.
+**Evidências.** `S3Config.java`, `StorageService.java`, `AlunoController.java`, PR #32, PR #36 e `StorageServiceTest`. Em 14/12/2026, o cliente S3 do projeto listou, enviou, leu e excluiu um objeto temporário. O bucket tem dois objetos em `fotos-alunos`, e um deles corresponde ao `foto_url` de um aluno.
 
 **Papel da equipe.** Implementação por Jhonata no PR #32.
 

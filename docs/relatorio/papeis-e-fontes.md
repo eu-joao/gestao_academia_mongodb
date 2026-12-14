@@ -10,6 +10,7 @@ Este documento reúne o que os registros mostram sobre a participação de cada 
 - Pull requests do GitHub, incluindo abertos e fechados.
 - Tarefas do Notion em "Banco de Dados II / Arquivo / Controle de tarefas".
 - Documentos de composição da equipe em `docs/MINIMUNDO_V4.md` e `docs/REQUISITOS.md`.
+- Comentários das páginas do Notion.
 - Confirmação da equipe em 14/12/2026.
 
 ## Resumo por integrante
@@ -47,7 +48,7 @@ A conta `GhostPython297` usa o mesmo e-mail de `eu-joao` e aparece uma única ve
 
 Os PRs #13 a #47 incluem documentação, RLS, MongoDB, cache, bloqueio otimista e wiki. O PR #32 trata do Object Store.
 
-A revisão era feita por quem publicava o pull request ou por um colega quando solicitado. Não há revisão formal registrada.
+A revisão era feita por quem publicava o pull request ou por um colega quando solicitado. As revisões registradas no GitHub são comentários de João (`eu-joao`), sem aprovação de outro integrante.
 
 ## Tarefas do Notion
 
@@ -71,7 +72,38 @@ O Notion devolve identificadores de usuário sem nome para quem não é o dono d
 
 - **João** é o único usuário com nome visível no workspace e aparece como responsável pela modelagem MongoDB, pela migração para o Supabase e pela organização do repositório.
 - **Samuel** é responsável por "Remover arquivo readme da pasta docs", e o commit `dbf86b6`, que apaga `docs/README.md`, é dele.
-- **Jhonata** fica com o identificador restante da pesquisa de escalabilidade e com o envio do minimundo, tarefa que a equipe confirmou ser dele.
+- **Jhonata** fica com o identificador restante da pesquisa de escalabilidade e com o envio do minimundo. O comentário dele na tarefa de cache traz o e-mail acadêmico e confirma o mesmo identificador.
+
+## Comentários do Notion
+
+As páginas ligadas à disciplina têm cinco discussões abertas. Nenhuma foi resolvida, e o acervo está arquivado em modo somente leitura desde 27/10/2026.
+
+| Página ou tarefa | Data | Autor | Conteúdo útil |
+|---|---|---|---|
+| Cache Aside com Redis | 14/10/2026 | Jhonata | Concluiu a tarefa e removeu a pasta `target` do versionamento, enviada por engano por ele |
+| Refazer a modelagem em MongoDB | 21/09/2026 | João | Ainda ia estudar o assunto e marcou prazo para o fim de semana seguinte |
+| Mover documentação para o Notion | 21/09/2026 | João | Pediu que alguém da equipe revisasse a documentação transferida; não há resposta |
+| Avaliar integração GitHub e Notion | 24/08/2026 | João | A sincronização completa exige plano pago; integrou só os nomes das issues e trocou o banco de tarefas por lista markdown |
+| Criar AGENTS.md do projeto | 08/09/2026 | João | A motivação era ajudar quem usa IA a manter os padrões do projeto |
+
+O comentário de Jhonata é a prova mais direta do identificador dele no Notion. O pedido de revisão de 21/09/2026 não teve resposta registrada, o que confirma que a revisão era informal.
+
+## Comentários do GitHub
+
+Em 14/12/2026, foram lidos os comentários de conversa, os comentários em linhas e as revisões dos pull requests. Todos são da conta `eu-joao`: 13 comentários de conversa, 15 comentários em linhas e seis revisões com estado `COMMENTED`, sem aprovação de outro integrante.
+
+| PR ou issue | Data | Conteúdo útil para a divisão e para as decisões |
+|---|---|---|
+| PR #25 | 03/12/2026 | Revisão da demanda de RLS e comentário de reteste; registrou o limite do `BYPASSRLS` e o uso de claims JWT simuladas |
+| PR #26 | 03/12 e 05/12/2026 | Ajuste de escopo separou o RLS no PR #25; comentários em linhas consideraram parte da documentação fora de escopo; fechado sem merge |
+| PR #28 | 27/11/2026 | Comentários mantiveram o Maven Wrapper porque o workflow central executa `./mvnw -B verify` |
+| PR #30 | 03/12/2026 | Pausou a modelagem MongoDB para preservar o minimundo; integrado em 05/12/2026 |
+| PR #32 e PR #36 | 05/12/2026 | Registro posterior de credenciais do Storage publicadas no arquivo versionado e correção para variáveis de ambiente |
+| PRs #19 e #29 | 03/12 a 05/12/2026 | Mermaid e Codespaces fechados sem merge por serem opcionais; os diagramas do BRModelo seguiram como referência |
+| PR #39 | 03/12/2026 | Questionamento sobre os templates seguirem o padrão do repositório de DevOps |
+| Issue #35 | 05/12/2026 | Plano de organização encerrado por ter ficado obsoleto após a triagem |
+
+A concentração dos comentários em João confirma a limitação do rastreamento individual no GitHub. Ela não prova ausência de participação dos demais, que foi confirmada pela equipe e cruzada com o Notion.
 
 ## Participação por laboratório
 
