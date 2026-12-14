@@ -15,3 +15,10 @@
 - Criado o conceito de bloqueio otimista com base na entidade `Cobranca`, no tratamento global de exceções e no teste automatizado correspondente.
 - Atualizado o índice para incluir o novo conceito.
 - Registrado que os testes existentes não simulam concorrência real no banco de dados.
+
+## [2026-12-14] verificação | Links, fontes e cobertura
+
+- Conferidos os nove arquivos da wiki; nenhum link relativo quebrado.
+- Conferidas as fontes citadas contra os arquivos do repositório. As páginas permanecem em `draft` até revisão humana.
+- Consulta de verificação sobre cache-aside e bloqueio otimista respondida com links para as páginas e fontes; a página de bloqueio otimista registra que os testes não simulam concorrência.
+- Cobertura pendente: RLS, modelagem MongoDB e escalabilidade não têm página própria.
