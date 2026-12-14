@@ -9,7 +9,10 @@ sources:
     title: "PlanoService"
   - id: cache-config
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/src/main/java/br/edu/ifpb/academia/config/CacheConfig.java"
-    title: "Configuração de erro de cache"
+    title: "Configuração do cache de planos"
+  - id: disponibilidade
+    resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/docs/DISPONIBILIDADE_E_LATENCIA.md"
+    title: "Disponibilidade e baixa latência"
 ---
 
 ## Caso de uso
@@ -28,6 +31,10 @@ As operações de atualização e exclusão utilizam `@CacheEvict` para invalida
 4. Em caso de falta, o método consulta o banco e o resultado é armazenado.
 5. Atualizações e exclusões invalidam a entrada relacionada.
 
+## Serialização
+
+A serialização JDK padrão do Redis falhava ao gravar `PlanoResponse`, porque esse registro não implementa `Serializable`. O `CacheConfig` passou a serializar os valores do cache `planos` em JSON, e o `CacheConfigTest` cobre a ida e a volta do objeto. Em 14/12/2026, a medição local com Redis e PostgreSQL reais encontrou medianas de 5,748 ms com cache quente e 11,923 ms sem entrada. Com o Redis parado, a mediana foi de 4.018,378 ms a partir do banco. O ambiente era local, sem latência de rede, concorrência ou carga; os detalhes estão no documento de disponibilidade.
+
 ## Falha do Redis
 
 `CacheConfig` trata os erros de leitura, gravação, invalidação e limpeza do cache. Cada falha é registrada com a exceção completa e o fluxo segue: a leitura consulta o banco, e a escrita continua confirmada mesmo se a invalidação falhar. As operações de Redis têm tempo limite de 2 segundos em `application.properties`.
@@ -36,3 +43,4 @@ As operações de atualização e exclusão utilizam `@CacheEvict` para invalida
 
 - [PlanoService.java](../../src/main/java/br/edu/ifpb/academia/service/PlanoService.java)
 - [CacheConfig.java](../../src/main/java/br/edu/ifpb/academia/config/CacheConfig.java)
+- [Disponibilidade e baixa latência](../../docs/DISPONIBILIDADE_E_LATENCIA.md)
