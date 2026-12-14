@@ -30,3 +30,11 @@
 - Criado o conceito de escalabilidade com base na pesquisa registrada no Notion; a apresentação do Canva não pôde ser conferida.
 - Atualizado o índice. As três páginas permanecem em `draft` até revisão humana.
 - A cobertura pendente registrada na verificação anterior foi resolvida.
+
+## [2026-12-14] verificação | Revisão das páginas em draft
+
+- Revisadas as nove páginas de conceitos contra código, documentos e scripts do repositório.
+- Corrigida a página de cache-aside, que não registrava a falha do Redis tratada em `CacheConfig`.
+- Corrigida a página de bloqueio otimista, que descrevia o teste antigo por reflexão e afirmava que nenhum teste simulava concorrência. Os testes atuais de concorrência e de HTTP foram incorporados, com o limite do uso de H2 registrado.
+- Ajustada a página de fotos: `foto_url` guarda a chave do objeto, não uma URL pública.
+- As nove páginas passam de `draft` para `reviewed`. A página de escalabilidade mantém a limitação registrada: a apresentação do Canva não está versionada no repositório.

@@ -6,7 +6,7 @@ description: "Conhecimento estruturado do projeto, derivado de documentos e cód
 
 ## Visão geral
 
-Wiki mantida por agentes e revisável pela equipe. As fontes originais permanecem nos documentos e no código do repositório; esta pasta reúne sínteses relacionadas e rastreáveis.
+Wiki mantida por agentes e revisável pela equipe. As fontes originais permanecem nos documentos e no código do repositório; esta pasta reúne sínteses relacionadas e rastreáveis. As nove páginas de conceitos foram revisadas contra o código, os documentos e os scripts em 14/12/2026 e estão com o status `reviewed`.
 
 ## Conceitos
 

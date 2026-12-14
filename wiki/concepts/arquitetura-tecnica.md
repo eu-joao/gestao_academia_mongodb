@@ -2,7 +2,7 @@
 type: Architecture
 title: "Arquitetura técnica"
 description: "Tecnologias e componentes identificados na implementação do projeto."
-status: draft
+status: reviewed
 sources:
   - id: datasource
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/src/main/java/br/edu/ifpb/academia/config/DataSourceConfig.java"

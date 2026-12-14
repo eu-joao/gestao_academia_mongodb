@@ -20,7 +20,7 @@ Esta auditoria compara as afirmações da [checklist](../ATIVIDADES_DA_DISCIPLIN
 | Cache-aside | `PlanoService` usa `@Cacheable` e `@CacheEvict`; Redis com TTL de 10 minutos e tempo limite de 2 s; `CacheConfig` segue para o banco quando o cache falha; `PlanoCacheTest` e `PlanoCacheDegradacaoTest` cobrem leitura, invalidação e falha | Nenhuma execução registrada com Redis real | Verificada no repositório; testes usam cache em memória |
 | Object Store | `S3Config`, `StorageService` e `POST /alunos/{id}/foto`; `foto_url` recebe a chave do objeto; `StorageServiceTest` cobre envio e falhas | Bucket `meus-arquivos` privado e testado pelo protocolo S3 em 14/12/2026 | Verificada no repositório e no serviço externo |
 | ACID/CAP | `Cobranca` tem `@Version`; conflito retorna HTTP 409; testes de anotação, concorrência e HTTP 409; estratégia em `docs/DISPONIBILIDADE_E_LATENCIA.md` | `./mvnw test` executado em 14/12/2026 com 14 testes aprovados no PR #52 | Bloqueio otimista e falha do Redis comprovados; latência real ainda não medida (issue #48) |
-| LLM Wiki | 12 arquivos, incluindo páginas de RLS, MongoDB e escalabilidade; nenhum link relativo quebrado; fontes existentes; registro em `wiki/log.md` | Nenhuma | Cobertura completa; páginas seguem em `draft` até revisão (issue #50) |
+| LLM Wiki | 12 arquivos, incluindo páginas de RLS, MongoDB e escalabilidade; nenhum link relativo quebrado; fontes existentes; registro em `wiki/log.md` | Nenhuma | Cobertura completa; páginas revisadas em 14/12/2026, com status `reviewed` (issue #50) |
 | Relatório | Primeira versão em `RELATORIO.md`, com quadro-síntese e os oito laboratórios; papéis confirmados em `papeis-e-fontes.md` | Template recebido de outra equipe | Revisado em 14/12/2026; publicação com a integração do PR de documentação (issue #49) |
 
 ## Validação do RLS em 14/12/2026
@@ -85,4 +85,3 @@ A conclusão que vale para a auditoria é a limitação do rastreamento individu
 ## Próximas verificações
 
 1. Medir a latência com Redis e banco reais (issue #48).
-2. Revisar as páginas da LLM Wiki em `draft` (issue #50).

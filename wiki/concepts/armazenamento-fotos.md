@@ -2,7 +2,7 @@
 type: Integration
 title: "Armazenamento de fotos de alunos"
 description: "Envio de imagens ao Supabase Storage por meio da API compatível com S3."
-status: draft
+status: reviewed
 sources:
   - id: s3-config
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/src/main/java/br/edu/ifpb/academia/config/S3Config.java"
@@ -13,6 +13,9 @@ sources:
   - id: aluno-controller
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/src/main/java/br/edu/ifpb/academia/controller/AlunoController.java"
     title: "Controlador de alunos"
+  - id: checklist
+    resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/docs/ATIVIDADES_DA_DISCIPLINA.md"
+    title: "Checklist de atividades da disciplina"
 ---
 
 ## Fluxo
@@ -21,14 +24,15 @@ O endpoint `POST /alunos/{id}/foto` recebe a imagem e delega o armazenamento ao 
 
 ## Validação registrada
 
-O fluxo foi testado no bucket real do projeto. O endpoint respondeu HTTP 200, os logs do Supabase registraram uma operação S3 concluída e o campo `foto_url` foi atualizado no PostgreSQL.
+A checklist registra que o fluxo foi testado no bucket real do projeto. O endpoint respondeu HTTP 200, os logs do Supabase registraram uma operação S3 concluída e o campo `foto_url` foi atualizado no PostgreSQL.
 
 ## Segurança
 
-As credenciais S3 devem permanecer em variáveis de ambiente e nunca devem ser incluídas nesta wiki. O bucket utilizado no teste é privado; a chave armazenada no banco identifica o objeto, mas não equivale necessariamente a uma URL pública.
+As credenciais S3 devem permanecer em variáveis de ambiente e nunca devem ser incluídas nesta wiki. O bucket utilizado no teste é privado. O campo `foto_url` guarda a chave do objeto, não uma URL pública; o nome do campo não corresponde ao conteúdo.
 
 ## Fontes
 
 - [S3Config.java](../../src/main/java/br/edu/ifpb/academia/config/S3Config.java)
 - [StorageService.java](../../src/main/java/br/edu/ifpb/academia/service/StorageService.java)
 - [AlunoController.java](../../src/main/java/br/edu/ifpb/academia/controller/AlunoController.java)
+- [Checklist de atividades](../../docs/ATIVIDADES_DA_DISCIPLINA.md)
