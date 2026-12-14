@@ -16,7 +16,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import br.edu.ifpb.academia.exception.RegraDeNegocioException;
 import software.amazon.awssdk.core.sync.RequestBody;
@@ -32,8 +31,7 @@ class StorageServiceTest {
 	@BeforeEach
 	void preparar() {
 		s3Client = mock(S3Client.class);
-		storageService = new StorageService(s3Client);
-		ReflectionTestUtils.setField(storageService, "bucketName", "meus-arquivos");
+		storageService = new StorageService(s3Client, "meus-arquivos");
 	}
 
 	@Test

@@ -1,7 +1,6 @@
 package br.edu.ifpb.academia.service;
 
 import br.edu.ifpb.academia.exception.RegraDeNegocioException;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,13 +12,16 @@ import java.io.IOException;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class StorageService {
 
     private final S3Client s3Client;
 
-    @Value("${supabase.s3.bucket}")
-    private String bucketName;
+    private final String bucketName;
+
+    public StorageService(S3Client s3Client, @Value("${supabase.s3.bucket}") String bucketName) {
+        this.s3Client = s3Client;
+        this.bucketName = bucketName;
+    }
 
     public String uploadFile(MultipartFile file, String folder) {
         if (file.isEmpty()) {
