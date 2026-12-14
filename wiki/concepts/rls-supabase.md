@@ -2,7 +2,7 @@
 type: Security
 title: "Row Level Security no Supabase"
 description: "Políticas de acesso por linha para a Data API do Supabase, com papéis de administrador, aluno e anônimo."
-status: draft
+status: reviewed
 sources:
   - id: rls-script
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/database/rls.sql"

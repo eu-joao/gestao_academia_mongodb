@@ -2,7 +2,7 @@
 type: System
 title: "Sistema de Gestão de Academia"
 description: "Sistema centralizado para gestão de unidades, alunos, planos, contratos, cobranças, treinos e controle de acesso."
-status: draft
+status: reviewed
 sources:
   - id: requisitos
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/docs/REQUISITOS.md"

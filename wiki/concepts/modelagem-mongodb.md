@@ -2,7 +2,7 @@
 type: Data Model
 title: "Modelagem documental em MongoDB"
 description: "Tradução do domínio da academia para oito coleções com validação, índices e dados de demonstração."
-status: draft
+status: reviewed
 sources:
   - id: modelo-documental
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/docs/MODELO_DOCUMENTAL_MONGODB.md"

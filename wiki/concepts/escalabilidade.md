@@ -2,7 +2,7 @@
 type: Study
 title: "Escalabilidade de banco de dados"
 description: "Pesquisa sobre escala vertical e horizontal, replicação e sharding, entregue como apresentação."
-status: draft
+status: reviewed
 sources:
   - id: notion-escalonamento
     resource: "https://app.notion.com/p/3e4e9022302280968c15eb422ebd91da"

@@ -2,7 +2,7 @@
 type: Domain Model
 title: "Modelo de domínio"
 description: "Entidades e regras centrais do Sistema de Gestão de Academia."
-status: draft
+status: reviewed
 sources:
   - id: minimundo
     resource: "https://github.com/eu-joao/gestao_academia_mongodb/blob/main/docs/MINIMUNDO_V4.md"
