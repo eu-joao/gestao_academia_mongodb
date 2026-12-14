@@ -84,9 +84,9 @@
 - [x] Definir a estrutura e a formatação do relatório.
 - [x] Redigir a primeira versão de cada laboratório com links, evidências e análise das decisões.
 - [x] Confirmar o papel de cada integrante em cada laboratório.
-- [ ] Revisar links e afirmações e publicar a entrega.
+- [x] Revisar links e afirmações e publicar a entrega.
 
-  **Situação:** a entrega do relatório é uma demanda própria, descrita na instrução do Classroom em [Demandas do professor](DEMANDAS_DO_PROFESSOR.md). A primeira versão está em [Relatório](relatorio/RELATORIO.md), com o quadro-síntese e os oito laboratórios. Os papéis foram confirmados pela equipe e estão em [Papéis e fontes](relatorio/papeis-e-fontes.md). Falta revisar a redação e publicar.
+  **Situação:** a entrega do relatório é uma demanda própria, descrita na instrução do Classroom em [Demandas do professor](DEMANDAS_DO_PROFESSOR.md). A primeira versão está em [Relatório](relatorio/RELATORIO.md), com o quadro-síntese e os oito laboratórios. Os papéis foram confirmados pela equipe e estão em [Papéis e fontes](relatorio/papeis-e-fontes.md). Em 14/12/2026, os links relativos em 24 arquivos de `docs/`, `wiki/` e do `README.md` foram conferidos (44 links, nenhum quebrado) e as afirmações sobre contagens e testes foram conferidas com o código. A entrega é publicada com a integração deste PR.
 
 ---
 
