@@ -79,13 +79,13 @@
 
 ## 9. Entregar o relatório dos laboratórios
 
-- [ ] Reunir a linha do tempo e as evidências de cada laboratório a partir do GitHub e do acervo do Notion.
-- [ ] Confirmar o papel de cada integrante em cada laboratório.
-- [ ] Definir a estrutura e a formatação do relatório.
-- [ ] Redigir cada laboratório com link dos artefatos, papéis e análise das decisões conforme os requisitos.
+- [x] Reunir as fontes do GitHub e do acervo do Notion.
+- [x] Definir a estrutura e a formatação do relatório.
+- [x] Redigir a primeira versão de cada laboratório com links, evidências e análise das decisões.
+- [x] Confirmar o papel de cada integrante em cada laboratório.
 - [ ] Revisar links e afirmações e publicar a entrega.
 
-  **Situação:** a entrega do relatório é uma demanda própria, descrita na instrução do Classroom em [Demandas do professor](DEMANDAS_DO_PROFESSOR.md). Nenhuma etapa foi iniciada além do planejamento.
+  **Situação:** a entrega do relatório é uma demanda própria, descrita na instrução do Classroom em [Demandas do professor](DEMANDAS_DO_PROFESSOR.md). A primeira versão está em [Relatório](relatorio/RELATORIO.md), com o quadro-síntese e os oito laboratórios. Os papéis foram confirmados pela equipe e estão em [Papéis e fontes](relatorio/papeis-e-fontes.md). Falta revisar a redação e publicar.
 
 ---
 

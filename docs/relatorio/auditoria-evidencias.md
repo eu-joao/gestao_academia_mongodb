@@ -21,7 +21,7 @@ Esta auditoria compara as afirmações da [checklist](../ATIVIDADES_DA_DISCIPLIN
 | Object Store | `S3Config`, `StorageService` e `POST /alunos/{id}/foto`; `foto_url` recebe a chave do objeto; `StorageServiceTest` cobre envio e falhas | Bucket `meus-arquivos` privado e testado pelo protocolo S3 em 14/12/2026 | Verificada no repositório e no serviço externo |
 | ACID/CAP | `Cobranca` tem `@Version`; conflito retorna HTTP 409; testes de anotação, concorrência e HTTP 409; estratégia em `docs/DISPONIBILIDADE_E_LATENCIA.md` | `./mvnw test` executado em 14/12/2026 com 15 testes aprovados | Bloqueio otimista e falha do Redis comprovados; latência real ainda não medida (issue #48) |
 | LLM Wiki | 9 arquivos, nenhum link relativo quebrado, fontes existentes e registro de verificação em `wiki/log.md` | Nenhuma | Parcial; faltam páginas de RLS, MongoDB e escalabilidade e as páginas seguem em `draft` (issue #50) |
-| Relatório | Somente o planejamento das demandas | Template recebido de outra equipe | Pendente (issue #49) |
+| Relatório | Primeira versão em `RELATORIO.md`, com quadro-síntese e os oito laboratórios; papéis confirmados em `papeis-e-fontes.md` | Template recebido de outra equipe | Parcial; falta revisar e publicar (issue #49) |
 
 ## Validação do RLS em 14/12/2026
 
