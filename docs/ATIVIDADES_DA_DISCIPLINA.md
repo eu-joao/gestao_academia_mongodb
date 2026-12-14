@@ -73,9 +73,10 @@
 - [x] Criar a estrutura inicial da LLM Wiki com base na proposta de Karpathy e no padrão OKF.
 - [x] Documentar a organização da wiki e as instruções de ingestão, consulta e verificação.
 - [x] Validar o fluxo de atualização na prática, atualizando um conceito a partir de uma fonte do projeto e conferindo referências, índice e histórico.
-- [ ] Confirmar a cobertura da wiki para todos os laboratórios e revisar as páginas em `draft`.
+- [x] Confirmar a cobertura da wiki para todos os laboratórios.
+- [ ] Revisar as páginas em `draft`.
 
-  **Situação:** estrutura inicial integrada à `main` pelo [PR #42](https://github.com/eu-joao/gestao_academia_mongodb/pull/42). O fluxo de ingestão, atualização do índice e registro no histórico foi exercitado e integrado pelo [PR #43](https://github.com/eu-joao/gestao_academia_mongodb/pull/43). A consulta de verificação também foi executada; as páginas iniciais permanecem em estado `draft` para revisão e não há página própria para RLS, modelagem MongoDB e escalabilidade.
+  **Situação:** estrutura inicial integrada à `main` pelo [PR #42](https://github.com/eu-joao/gestao_academia_mongodb/pull/42). O fluxo de ingestão, atualização do índice e registro no histórico foi exercitado e integrado pelo [PR #43](https://github.com/eu-joao/gestao_academia_mongodb/pull/43). A consulta de verificação também foi executada. Em 14/12/2026, foram criadas as páginas de RLS, modelagem MongoDB e escalabilidade, e o índice e o histórico foram atualizados. Todas as páginas permanecem em `draft` até revisão da equipe.
 
 ## 9. Entregar o relatório dos laboratórios
 

@@ -22,3 +22,11 @@
 - Conferidas as fontes citadas contra os arquivos do repositório. As páginas permanecem em `draft` até revisão humana.
 - Consulta de verificação sobre cache-aside e bloqueio otimista respondida com links para as páginas e fontes; a página de bloqueio otimista registra que os testes não simulam concorrência.
 - Cobertura pendente: RLS, modelagem MongoDB e escalabilidade não têm página própria.
+
+## [2026-12-14] ingest | Cobertura de RLS, MongoDB e escalabilidade
+
+- Criado o conceito de Row Level Security com base em `database/rls.sql` e na validação de 14/12/2026 no Supabase.
+- Criado o conceito de modelagem documental com base em `docs/MODELO_DOCUMENTAL_MONGODB.md` e no script `database/mongodb/modelagem.js`.
+- Criado o conceito de escalabilidade com base na pesquisa registrada no Notion; a apresentação do Canva não pôde ser conferida.
+- Atualizado o índice. As três páginas permanecem em `draft` até revisão humana.
+- A cobertura pendente registrada na verificação anterior foi resolvida.

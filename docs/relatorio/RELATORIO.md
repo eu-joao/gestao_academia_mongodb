@@ -39,7 +39,7 @@ A auditoria completa está em [Auditoria de evidências](auditoria-evidencias.md
 | 5 | Cache-aside com Redis | Cache em `GET /planos/{id}` com invalidação | `PlanoService.java`, `PlanoCacheTest`, `PlanoCacheDegradacaoTest` | Concluído |
 | 6 | Object Store com S3 | Upload de foto para bucket privado | `S3Config.java`, `StorageService.java`, PR #32 | Concluído e validado em 14/12/2026 |
 | 7 | ACID e CAP | Bloqueio otimista e estratégia de disponibilidade | PR #41, testes de concorrência, `docs/DISPONIBILIDADE_E_LATENCIA.md` | Concluído; falta medir latência real |
-| 8 | LLM Wiki | Wiki com conceitos do projeto | `wiki/`, PRs #42 e #43 | Parcial; faltam três páginas |
+| 8 | LLM Wiki | Wiki com nove conceitos do projeto | `wiki/`, PRs #42 e #43 | Concluído; páginas em `draft` |
 
 ## 3. Papéis e método de trabalho
 
@@ -170,18 +170,18 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Decisões e justificativa.** Cada conceito cita as fontes do repositório e registra data. O histórico permite auditar quando uma página foi criada ou verificada. As páginas ficam em `draft` até revisão humana.
 
-**Evidências.** `wiki/index.md`, `wiki/log.md`, os seis conceitos em `wiki/concepts/` e os PRs #42 e #43. Em 14/12/2026, a verificação conferiu 9 arquivos, sem link relativo quebrado e com todas as fontes existentes.
+**Evidências.** `wiki/index.md`, `wiki/log.md`, os nove conceitos em `wiki/concepts/` e os PRs #42 e #43. Em 14/12/2026, a verificação conferiu os arquivos existentes, sem link relativo quebrado e com todas as fontes presentes. As páginas de RLS, MongoDB e escalabilidade foram criadas depois dessa verificação.
 
 **Papel da equipe.** Estrutura e PRs por João.
 
-**Situação.** Parcial. Faltam páginas de RLS, MongoDB e escalabilidade.
+**Situação.** Concluído quanto à cobertura. As páginas seguem em `draft` até revisão da equipe.
 
 ## 5. Considerações finais
 
 O projeto tem evidência para as oito demandas. As lacunas estão registradas em vez de escondidas:
 
 - a latência real do cache ainda não foi medida;
-- a wiki não cobre três laboratórios;
+- as páginas da wiki seguem em `draft` até revisão da equipe;
 - a execução do script MongoDB não foi repetida nesta auditoria;
 - o projeto Supabase pode ser pausado, o que não atende ao RNF06;
 - Miguel faleceu antes da entrega e não tem laboratório atribuído.
