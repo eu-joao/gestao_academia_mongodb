@@ -66,7 +66,7 @@
 - [x] Tratar a falha do Redis sem derrubar a leitura do plano.
 - [ ] Medir a latência com Redis e banco reais.
 
-  **Evidência:** implementação integrada à `main` pelo [PR #41](https://github.com/eu-joao/gestao_academia_mongodb/pull/41). O teste `CobrancaOptimisticLockingTest` verifica a anotação `@Version` e o tratamento do erro. Em 14/12/2026, o `CobrancaConcorrenciaTest` simulou duas transações que leem a mesma versão da cobrança: a primeira confirma o pagamento e a segunda, com versão obsoleta, é rejeitada sem sobrescrever a primeira. O `CobrancaConflitoHttpTest` confirma a resposta HTTP 409 para o conflito. A estratégia de disponibilidade e baixa latência do `GET /planos/{id}` está em [Disponibilidade e baixa latência](DISPONIBILIDADE_E_LATENCIA.md). A falha do Redis é tratada em `CacheConfig` e coberta pelo `PlanoCacheDegradacaoTest`; a medição de latência ainda não foi feita.
+  **Evidência:** implementação integrada à `main` pelo [PR #41](https://github.com/eu-joao/gestao_academia_mongodb/pull/41). O teste `CobrancaOptimisticLockingTest` verifica a anotação `@Version`. Em 14/12/2026, o `CobrancaConcorrenciaTest` simulou duas transações que leem a mesma versão da cobrança: a primeira confirma o pagamento e a segunda, com versão obsoleta, é rejeitada sem sobrescrever a primeira. O `CobrancaConflitoHttpTest` confirma a resposta HTTP 409 para o conflito. Esses testes estão no PR #52, separado deste PR de documentação. A estratégia de disponibilidade e baixa latência do `GET /planos/{id}` está em [Disponibilidade e baixa latência](DISPONIBILIDADE_E_LATENCIA.md). A falha do Redis é tratada em `CacheConfig` e coberta pelo `PlanoCacheDegradacaoTest`; a medição de latência ainda não foi feita.
 
 ## 8. Criar a LLM Wiki
 

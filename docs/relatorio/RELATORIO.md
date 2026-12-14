@@ -54,15 +54,7 @@ A divisão abaixo combina os registros do Git, dos pull requests e do Notion com
 
 Miguel integrou a equipe, mas faleceu antes da conclusão das atividades. Por isso, não há registro de participação dele no repositório, e nenhum laboratório é atribuído a ele neste relatório.
 
-Observações sobre os registros:
-
-- Quase todos os commits estão na conta `eu-joao`, o que concentra a autoria e dificulta separar a contribuição individual.
-- A conta `GhostPython297` é de João e aparece em um único commit de migração.
-- `Copilot` e `Mistral Vibe` são ferramentas, não integrantes.
-- A revisão dos pull requests era feita por quem publicava ou por um colega quando solicitado. No GitHub, os 13 comentários de conversa, os 15 comentários em linhas e as seis revisões registradas são de João; não há aprovação de outro integrante. Em 21/09/2026, João pediu no Notion que a equipe revisasse a documentação transferida, e não há resposta registrada.
-- O Notion mostra apenas João entre os usuários visíveis. As tarefas de outros integrantes aparecem como identificadores sem nome acessível, e o comentário de Jhonata na tarefa de cache confirma o identificador dele.
-- O acervo do Notion está arquivado em modo somente leitura desde 27/10/2026, quando as tarefas passaram para as issues do GitHub. Por isso o status das tarefas está atrasado.
-- A planilha de fontes está em [Papéis e fontes](papeis-e-fontes.md).
+Os detalhes de fontes, comentários e limitações do rastreamento estão em [Papéis e fontes](papeis-e-fontes.md). Este relatório mantém aqui só o quadro-síntese acima, porque ele responde ao papel de cada integrante em cada laboratório.
 
 ### 3.1 Linha do tempo
 
@@ -160,7 +152,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Decisões e justificativa.** O bloqueio otimista evita perda de atualização sem manter lock no banco. A resposta 409 orienta o cliente a recarregar o registro. Para disponibilidade, a leitura de planos usa cache e continua no banco quando o Redis falha. O documento também registra os riscos: projeto Supabase que pode ser pausado, ausência de endpoint de saúde e falta de redundância.
 
-**Evidências.** PR #41, `CobrancaConcorrenciaTest`, `CobrancaConflitoHttpTest` e `docs/DISPONIBILIDADE_E_LATENCIA.md`. O teste de concorrência abre duas transações, confirma a primeira atualização e rejeita a segunda com versão obsoleta. `./mvnw test` passou com 15 testes. A medição de latência com serviços reais ainda não foi feita.
+**Evidências.** PR #41, `CobrancaConcorrenciaTest`, `CobrancaConflitoHttpTest` e `docs/DISPONIBILIDADE_E_LATENCIA.md`. O teste de concorrência abre duas transações, confirma a primeira atualização e rejeita a segunda com versão obsoleta. `./mvnw test` passou com 14 testes no PR #52. A medição de latência com serviços reais ainda não foi feita.
 
 **Papel da equipe.** Implementação por João. Testes e documento produzidos nesta auditoria.
 
@@ -188,7 +180,7 @@ O projeto tem evidência para as oito demandas. As lacunas estão registradas em
 - o projeto Supabase pode ser pausado, o que não atende ao RNF06;
 - Miguel faleceu antes da entrega e não tem laboratório atribuído.
 
-Os testes automatizados somam 15 e cobrem bloqueio otimista, resposta 409, cache, falha do Redis e envio ao Storage. RLS e S3 também foram verificados nos serviços reais em 14/12/2026.
+Os testes automatizados somam 14 no PR #52 e cobrem bloqueio otimista, resposta 409, cache, falha do Redis e envio ao Storage. RLS e S3 também foram verificados nos serviços reais em 14/12/2026.
 
 ## 6. Referências
 
