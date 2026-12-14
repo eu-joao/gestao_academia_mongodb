@@ -2,19 +2,38 @@ package br.edu.ifpb.academia.config;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.cache.RedisCacheManagerBuilderCustomizer;
 import org.springframework.cache.Cache;
 import org.springframework.cache.annotation.CachingConfigurer;
 import org.springframework.cache.interceptor.CacheErrorHandler;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.cache.RedisCacheConfiguration;
+import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
+import org.springframework.data.redis.serializer.RedisSerializationContext;
+
+import br.edu.ifpb.academia.dto.response.Responses.PlanoResponse;
 
 /**
- * Mantém a leitura disponível quando o Redis falha. O erro é registrado e o
- * fluxo segue para o banco, em vez de devolver erro ao cliente.
+ * Serializa o cache de planos em JSON e mantém a leitura disponível quando o
+ * Redis falha. O erro é registrado e o fluxo segue para o banco, em vez de
+ * devolver erro ao cliente.
  */
 @Configuration
 public class CacheConfig implements CachingConfigurer {
 
 	private static final Logger log = LoggerFactory.getLogger(CacheConfig.class);
+
+	@Bean
+	RedisCacheManagerBuilderCustomizer planosEmJson() {
+		return builder -> {
+			Jackson2JsonRedisSerializer<PlanoResponse> serializer = new Jackson2JsonRedisSerializer<>(
+					PlanoResponse.class);
+			RedisCacheConfiguration configuration = builder.cacheDefaults().serializeValuesWith(
+					RedisSerializationContext.SerializationPair.fromSerializer(serializer));
+			builder.withCacheConfiguration("planos", configuration);
+		};
+	}
 
 	@Override
 	public CacheErrorHandler errorHandler() {

@@ -38,3 +38,9 @@
 - Corrigida a página de bloqueio otimista, que descrevia o teste antigo por reflexão e afirmava que nenhum teste simulava concorrência. Os testes atuais de concorrência e de HTTP foram incorporados, com o limite do uso de H2 registrado.
 - Ajustada a página de fotos: `foto_url` guarda a chave do objeto, não uma URL pública.
 - As nove páginas passam de `draft` para `reviewed`. A página de escalabilidade mantém a limitação registrada: a apresentação do Canva não está versionada no repositório.
+
+## [2026-12-14] correção | Serialização do cache de planos
+
+- A medição com Redis real mostrou que a serialização JDK padrão não gravava `PlanoResponse` no cache.
+- O `CacheConfig` passou a serializar o cache `planos` em JSON, com teste correspondente.
+- A página de cache-aside foi atualizada com a serialização e com os limites da medição local.

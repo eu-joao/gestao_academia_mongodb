@@ -38,7 +38,7 @@ A auditoria completa está em [Auditoria de evidências](auditoria-evidencias.md
 | 4 | Escalabilidade | Pesquisa e apresentação | Apresentação no Canva | Concluído; artefato fora do repositório |
 | 5 | Cache-aside com Redis | Cache em `GET /planos/{id}` com invalidação | `PlanoService.java`, `PlanoCacheTest`, `PlanoCacheDegradacaoTest` | Concluído |
 | 6 | Object Store com S3 | Upload de foto para bucket privado | `S3Config.java`, `StorageService.java`, PR #32 | Concluído e validado em 14/12/2026 |
-| 7 | ACID e CAP | Bloqueio otimista e estratégia de disponibilidade | PR #41, testes de concorrência, `docs/DISPONIBILIDADE_E_LATENCIA.md` | Concluído; falta medir latência real |
+| 7 | ACID e CAP | Bloqueio otimista e estratégia de disponibilidade | PR #41, testes de concorrência, `docs/DISPONIBILIDADE_E_LATENCIA.md` | Concluído; latência medida localmente |
 | 8 | LLM Wiki | Wiki com nove conceitos do projeto | `wiki/`, PRs #42 e #43 | Concluído; páginas revisadas |
 
 ## 3. Papéis e método de trabalho
@@ -126,13 +126,13 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **O que foi entregue.** `GET /planos/{id}` usa `@Cacheable` no cache `planos`, com TTL de 10 minutos. Atualizar ou excluir remove a entrada com `@CacheEvict`.
 
-**Decisões e justificativa.** A leitura por chave primária é pequena e repetida, então o cache reduz ida ao banco sem mudar o contrato da API. O TTL limita dados desatualizados. Desde 14/12/2026, uma falha do Redis é registrada e a leitura segue para o banco, com tempo limite de 2 segundos, para não derrubar o endpoint.
+**Decisões e justificativa.** A leitura por chave primária é pequena e repetida, então o cache reduz ida ao banco sem mudar o contrato da API. O TTL limita dados desatualizados. Desde 14/12/2026, uma falha do Redis é registrada e a leitura segue para o banco, com tempo limite de 2 segundos, para não derrubar o endpoint. A medição local mostrou ainda que a resposta precisa ser serializada em JSON: a serialização JDK padrão falhava porque `PlanoResponse` não é serializável pelo Java.
 
-**Evidências.** `PlanoService.java`, `CacheConfig.java`, `application.properties`, `PlanoCacheTest` e `PlanoCacheDegradacaoTest`. Na tarefa do Notion, Jhonata registrou a conclusão e a remoção da pasta `target` do versionamento.
+**Evidências.** `PlanoService.java`, `CacheConfig.java`, `application.properties`, `PlanoCacheTest`, `PlanoCacheDegradacaoTest` e `CacheConfigTest`. Na tarefa do Notion, Jhonata registrou a conclusão e a remoção da pasta `target` do versionamento. Em 14/12/2026, a medição com Redis 7.2.5 e PostgreSQL 17.12 reais, em execução local, encontrou mediana de 5,748 ms no cache quente e 11,923 ms sem entrada.
 
 **Papel da equipe.** Implementação inicial por Jhonata no commit `fc158aa`, com ajustes posteriores de João.
 
-**Situação.** Concluído. A latência real ainda não foi medida.
+**Situação.** Concluído. A latência foi medida em execução local; a medição remota e sob carga segue como trabalho futuro.
 
 ### 4.6 Object Store com protocolo S3
 
@@ -152,11 +152,11 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Decisões e justificativa.** O bloqueio otimista evita perda de atualização sem manter lock no banco. A resposta 409 orienta o cliente a recarregar o registro. Para disponibilidade, a leitura de planos usa cache e continua no banco quando o Redis falha. O documento também registra os riscos: projeto Supabase que pode ser pausado, ausência de endpoint de saúde e falta de redundância.
 
-**Evidências.** PR #41, `CobrancaConcorrenciaTest`, `CobrancaConflitoHttpTest` e `docs/DISPONIBILIDADE_E_LATENCIA.md`. O teste de concorrência abre duas transações, confirma a primeira atualização e rejeita a segunda com versão obsoleta. `./mvnw test` passou com 14 testes no PR #52. A medição de latência com serviços reais ainda não foi feita.
+**Evidências.** PR #41, `CobrancaConcorrenciaTest`, `CobrancaConflitoHttpTest` e `docs/DISPONIBILIDADE_E_LATENCIA.md`. O teste de concorrência abre duas transações, confirma a primeira atualização e rejeita a segunda com versão obsoleta. `./mvnw test` passou com 15 testes após a correção da serialização do cache. Em 14/12/2026, o endpoint foi medido com Redis e PostgreSQL reais em execução local: cache quente com mediana de 5,748 ms, cache frio com mediana de 11,923 ms e Redis parado com mediana de 4.018,378 ms a partir do banco.
 
 **Papel da equipe.** Implementação por João. Testes e documento produzidos nesta auditoria.
 
-**Situação.** Bloqueio otimista comprovado. Falta medir a latência.
+**Situação.** Bloqueio otimista comprovado e latência local medida. O RNF06 segue não atendido pela ausência de redundância e pela possibilidade de pausa do projeto Supabase.
 
 ### 4.8 LLM Wiki
 
@@ -174,12 +174,12 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 O projeto tem evidência para as oito demandas. As lacunas estão registradas em vez de escondidas:
 
-- a latência real do cache ainda não foi medida;
+- a latência do cache foi medida em execução local, sem rede, concorrência ou carga;
 - a execução do script MongoDB não foi repetida nesta auditoria;
 - o projeto Supabase pode ser pausado, o que não atende ao RNF06;
 - Miguel faleceu antes da entrega e não tem laboratório atribuído.
 
-Os testes automatizados somam 14 no PR #52 e cobrem bloqueio otimista, resposta 409, cache, falha do Redis e envio ao Storage. RLS e S3 também foram verificados nos serviços reais em 14/12/2026.
+Os testes automatizados somam 15 e cobrem bloqueio otimista, resposta 409, cache, serialização, falha do Redis e envio ao Storage. RLS e S3 também foram verificados nos serviços reais em 14/12/2026.
 
 ## 6. Referências
 

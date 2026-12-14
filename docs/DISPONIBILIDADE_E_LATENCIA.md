@@ -2,7 +2,7 @@
 
 Data: 14/12/2026
 
-O endpoint `GET /planos/{id}` precisa responder rápido e continuar funcionando quando parte da infraestrutura falha. Este documento registra a estratégia adotada, o que já existe no projeto, os riscos observados e o que ainda precisa ser validado.
+O endpoint `GET /planos/{id}` precisa responder rápido e continuar funcionando quando parte da infraestrutura falha. Este documento registra a estratégia adotada, o que já existe no projeto, os riscos observados e a medição feita em execução local com Redis e PostgreSQL reais.
 
 ## Por que este endpoint
 
@@ -16,7 +16,7 @@ O endpoint `GET /planos/{id}` precisa responder rápido e continuar funcionando 
 | Camada | Situação | Referência |
 |---|---|---|
 | Aplicação | Spring Boot 3.5, Java 17, sem configuração de múltiplas instâncias | `pom.xml` |
-| Cache | Redis com TTL de 10 minutos, prefixo `academia:` e tempo limite de 2 segundos | `src/main/resources/application.properties` |
+| Cache | Redis com TTL de 10 minutos, prefixo `academia:`, tempo limite de 2 segundos e valores do cache `planos` serializados em JSON | `application.properties` e `CacheConfig.java` |
 | Falha do cache | Erro do Redis é registrado e o fluxo segue para o banco | `src/main/java/br/edu/ifpb/academia/config/CacheConfig.java` |
 | Leitura | `@Cacheable` no cache `planos`, com chave pelo `id` | `src/main/java/br/edu/ifpb/academia/service/PlanoService.java` |
 | Escrita | `@CacheEvict` ao atualizar e ao excluir | `PlanoService.java` |
@@ -42,7 +42,7 @@ O que a implementação já faz:
 - Limita o tempo de vida da entrada, o que reduz o impacto de uma invalidação que falhe.
 - Devolve um objeto pequeno, com seis campos.
 
-O que ainda não foi medido: a latência real com Redis e PostgreSQL remotos. Sem essa medição, este documento não afirma ganho percentual.
+Em 14/12/2026, a latência foi medida com Redis e PostgreSQL reais em execução local. Na mediana, o cache quente foi cerca de 52% mais rápido que o frio nesse ambiente. O resultado não vale para o Supabase remoto sem uma nova medição.
 
 ## Disponibilidade
 
@@ -57,10 +57,28 @@ O que já ajuda:
 Riscos observados:
 
 - Em 14/12/2026 o projeto Supabase estava pausado e respondeu HTTP 540. Banco e Storage ficaram indisponíveis até a restauração. Isso não atende ao RNF06, que pede funcionamento 24/7 para o controle de catraca.
-- Com o Redis fora, todas as leituras vão para o banco. O endpoint responde, mas perde a proteção de carga.
+- Com o Redis fora, todas as leituras vão para o banco. Na medição local, o endpoint respondeu, mas a mediana foi de 4.018,378 ms porque a leitura e a gravação do cache aguardaram os tempos limite de 2 segundos.
 - Não há endpoint de saúde para um balanceador ou serviço de monitoramento consultar.
-- Não há nova tentativa configurada para o Redis. Uma falha momentânea vira leitura no banco.
+- Não há nova tentativa configurada para o Redis. Uma falha momentânea vira leitura no banco e pode adicionar os tempos limite de leitura e gravação à resposta.
 - O repositório não define múltiplas instâncias, balanceador nem réplica de leitura.
+
+## Medição local em 14/12/2026
+
+A medição usou a API compilada, um Redis 7.2.5 real e um PostgreSQL 17.12 real, todos em execução local na mesma máquina (`loopback`). O plano medido foi o `id=1`, semeado pelo `DataInitializer`. Um cliente HTTP com conexão persistente fez cinco pedidos de aquecimento. Depois, mediu 30 pedidos no cenário frio, com a chave removida antes de cada pedido, 50 pedidos no cenário quente e 30 pedidos com o Redis parado.
+
+Antes da correção da serialização, o Redis terminou a medição sem nenhuma chave. A gravação falhava porque o cache padrão usava serialização JDK e `PlanoResponse` não implementa `Serializable`. O `CacheConfig` passou a serializar o cache `planos` em JSON, com cobertura no `CacheConfigTest`. Depois da correção, a chave `academia:planos::1` ficou gravada em JSON, com TTL de 600 segundos.
+
+| Cenário | Pedidos | Mediana | p95 | Média |
+|---|---:|---:|---:|---:|
+| Frio, sem entrada no cache | 30 | 11,923 ms | 14,152 ms | 12,114 ms |
+| Quente, com entrada no cache | 50 | 5,748 ms | 8,854 ms | 6,175 ms |
+| Redis parado, leitura no banco | 30 | 4.018,378 ms | 4.020,333 ms | 4.018,384 ms |
+
+Todos os pedidos receberam HTTP 200. No ambiente local, a mediana do cache quente ficou cerca de 52% abaixo da mediana do cache frio. Com o Redis parado, o erro foi registrado e a leitura seguiu para o banco, mas cada pedido aguardou os tempos limite de leitura e gravação do cache. Por isso, a disponibilidade foi mantida com latência alta nesse cenário.
+
+Também foi feita uma única consulta com a entrada quente e o PostgreSQL parado. A resposta foi HTTP 200 em 8,861 ms, sem ida ao banco. Essa consulta comprova o caminho do cache, mas não é uma amostra estatística.
+
+A medição tem limites claros: os serviços estavam na mesma máquina, sem latência de rede; havia um único plano pequeno; não houve concorrência nem carga. Os percentuais não devem ser usados como previsão para o Supabase remoto.
 
 ## Estratégias propostas
 
@@ -73,7 +91,7 @@ As propostas estão separadas por custo. Nenhuma delas foi implementada ainda.
 
 ### Custo médio
 
-- Medir latência com teste de carga e registrar o p95 com cache quente e frio.
+- Repetir a medição nos serviços remotos e sob carga, registrando o p95 com cache quente e frio.
 - Usar réplica de leitura do Supabase para o catálogo, se o plano permitir.
 - Criar alerta para projeto pausado e para falha de conexão com o banco.
 
@@ -85,22 +103,23 @@ As propostas estão separadas por custo. Nenhuma delas foi implementada ainda.
 
 ## Como validar
 
-O roteiro abaixo precisa de Redis e da API em execução. Ele ainda não foi executado.
+O roteiro abaixo foi executado em 14/12/2026 com Redis e PostgreSQL reais em execução local.
 
-1. Subir a API com Redis e banco disponíveis.
-2. Fazer duas chamadas seguidas a `GET /planos/{id}` e medir cada uma. A primeira tende a ser mais lenta; a segunda deve vir do cache.
-3. Limpar a chave no Redis e medir de novo para comparar cache quente e frio.
-4. Parar o Redis e repetir a chamada. O esperado é a resposta vir do banco, com um aviso no log.
-5. Com uma entrada no cache, simular indisponibilidade do banco e confirmar que a leitura continua sendo atendida dentro do TTL.
-6. Registrar os números e o comportamento em `docs/relatorio/auditoria-evidencias.md`.
+1. A API foi iniciada com Redis e banco disponíveis.
+2. Foram feitas chamadas repetidas a `GET /planos/{id}`. A primeira consulta gravou a chave no Redis, e as seguintes vieram do cache.
+3. A chave foi removida antes de cada pedido do cenário frio e mantida no cenário quente.
+4. O Redis foi parado e os pedidos seguintes vieram do banco, com aviso no log e HTTP 200.
+5. Com uma entrada no cache, o PostgreSQL foi parado e uma leitura continuou a ser atendida dentro do TTL.
+6. Os números e o comportamento foram registrados neste documento e na auditoria.
 
 ## Situação
 
 - Estratégia definida e registrada: sim.
 - Baixa latência comprovada por teste automatizado: sim, no nível do cache.
-- Latência medida com serviços reais: não.
-- Falha do Redis tratada: sim, coberta por teste automatizado.
+- Latência medida com Redis e PostgreSQL reais locais: sim.
+- Latência medida nos serviços remotos do Supabase: não.
+- Falha do Redis tratada: sim, coberta por teste automatizado e observada na medição.
 - Endpoint de saúde: não.
 - RNF06 atendido: não, enquanto o projeto puder ser pausado e não houver redundância da aplicação.
 
-As pendências estão na issue #48.
+As propostas de custo baixo, médio e estrutural seguem como trabalho futuro. Elas não foram implementadas nesta etapa.

@@ -64,9 +64,9 @@
 - [x] Comprovar o bloqueio otimista com um teste de atualizações concorrentes.
 - [x] Definir a estratégia de disponibilidade e baixa latência para `GET /planos/{id}`.
 - [x] Tratar a falha do Redis sem derrubar a leitura do plano.
-- [ ] Medir a latência com Redis e banco reais.
+- [x] Medir a latência com Redis e banco reais.
 
-  **Evidência:** implementação integrada à `main` pelo [PR #41](https://github.com/eu-joao/gestao_academia_mongodb/pull/41). O teste `CobrancaOptimisticLockingTest` verifica a anotação `@Version`. Em 14/12/2026, o `CobrancaConcorrenciaTest` simulou duas transações que leem a mesma versão da cobrança: a primeira confirma o pagamento e a segunda, com versão obsoleta, é rejeitada sem sobrescrever a primeira. O `CobrancaConflitoHttpTest` confirma a resposta HTTP 409 para o conflito. Esses testes estão no PR #52, separado deste PR de documentação. A estratégia de disponibilidade e baixa latência do `GET /planos/{id}` está em [Disponibilidade e baixa latência](DISPONIBILIDADE_E_LATENCIA.md). A falha do Redis é tratada em `CacheConfig` e coberta pelo `PlanoCacheDegradacaoTest`; a medição de latência ainda não foi feita.
+  **Evidência:** implementação integrada à `main` pelo [PR #41](https://github.com/eu-joao/gestao_academia_mongodb/pull/41). O teste `CobrancaOptimisticLockingTest` verifica a anotação `@Version`. Em 14/12/2026, o `CobrancaConcorrenciaTest` simulou duas transações que leem a mesma versão da cobrança: a primeira confirma o pagamento e a segunda, com versão obsoleta, é rejeitada sem sobrescrever a primeira. O `CobrancaConflitoHttpTest` confirma a resposta HTTP 409 para o conflito. Esses testes estão no PR #52, separado do PR de documentação. A estratégia de disponibilidade e baixa latência do `GET /planos/{id}` está em [Disponibilidade e baixa latência](DISPONIBILIDADE_E_LATENCIA.md). A falha do Redis é tratada em `CacheConfig` e coberta pelo `PlanoCacheDegradacaoTest`. A medição com Redis 7.2.5 e PostgreSQL 17.12 reais, em execução local, encontrou medianas de 5,748 ms com cache quente e 11,923 ms sem entrada. Com o Redis parado, os pedidos seguiram para o banco com mediana de 4.018,378 ms. A medição também expôs uma falha de serialização do cache, corrigida com JSON e coberta pelo `CacheConfigTest`.
 
 ## 8. Criar a LLM Wiki
 
