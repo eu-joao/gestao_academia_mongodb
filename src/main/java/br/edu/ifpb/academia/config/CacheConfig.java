@@ -15,8 +15,9 @@ import org.springframework.data.redis.serializer.RedisSerializationContext;
 import br.edu.ifpb.academia.dto.response.Responses.PlanoResponse;
 
 /**
- * Mantém a leitura disponível quando o Redis falha. O erro é registrado e o
- * fluxo segue para o banco, em vez de devolver erro ao cliente.
+ * Serializa o cache de planos em JSON e mantém a leitura disponível quando o
+ * Redis falha. O erro é registrado e o fluxo segue para o banco, em vez de
+ * devolver erro ao cliente.
  */
 @Configuration
 public class CacheConfig implements CachingConfigurer {
