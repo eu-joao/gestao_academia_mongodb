@@ -16,6 +16,9 @@ Wiki mantida por agentes e revisável pela equipe. As fontes originais permanece
 - [Cache-aside de planos](concepts/cache-aside-planos.md) — uso do Redis no endpoint de consulta de planos.
 - [Armazenamento de fotos](concepts/armazenamento-fotos.md) — integração S3 com Supabase Storage.
 - [Bloqueio otimista de cobranças](concepts/bloqueio-otimista-cobrancas.md) — controle de concorrência e tratamento de conflitos na API.
+- [Row Level Security no Supabase](concepts/rls-supabase.md) — políticas de acesso por linha na Data API.
+- [Modelagem documental em MongoDB](concepts/modelagem-mongodb.md) — coleções, validação e índices da proposta documental.
+- [Escalabilidade de banco de dados](concepts/escalabilidade.md) — escala vertical, horizontal, replicação e sharding.
 
 ## Operação da wiki
 
