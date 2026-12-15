@@ -70,7 +70,7 @@ Os detalhes de fontes, comentários e limitações do rastreamento estão em [Pa
 | 03/12/2026 | Modelagem MongoDB pausada para preservar o minimundo | Comentário no PR #30 |
 | 04/12/2026 | Validação da atualização da wiki | PR #43 |
 | 05/12/2026 | Checklist da disciplina e MongoDB integrado | PRs #37 e #30 |
-| 14/12/2026 | Auditoria de evidências, testes novos e relatório | Commits locais |
+| 14/12/2026 | Auditoria de evidências, testes novos e relatório | PRs #51, #52, #53 e #54 |
 
 As datas indicam a abertura do pull request ou a integração na `main`, conforme o caso. Os PRs #19, #20, #26 e #29 foram fechados sem integração e não entram na linha do tempo.
 
