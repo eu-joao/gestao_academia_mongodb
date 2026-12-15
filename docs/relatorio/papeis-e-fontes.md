@@ -15,16 +15,16 @@ Este documento reúne o que os registros mostram sobre a participação de cada 
 
 ## Resumo por integrante
 
-| Integrante | GitHub | Commits | Pull requests | Tarefas no Notion |
-|---|---|---|---|---|
-| Jhonata Leonardo da Silva | `Jhonata-07` | 4 | 1 (PR #32) | Escalabilidade e envio do minimundo |
-| João Augusto Silva de Araújo | `eu-joao` | 104 | 21 | Maioria das tarefas |
-| Miguel Rodrigo da Silva Normando | Não identificada | 0 | 0 | Nenhuma |
-| Samuel Cláudio Duarte Lima | `SamDuarte81` | 7 | 0 | Escalabilidade e organização da documentação |
+| Integrante | GitHub | Participação registrada |
+|---|---|---|
+| Jhonata Leonardo da Silva | `Jhonata-07` | PR #32 (Object Store) e tarefas de escalabilidade e envio do minimundo no Notion |
+| João Augusto Silva de Araújo | `eu-joao` | Maioria das tarefas no Notion e PRs de RLS, MongoDB, bloqueio otimista e wiki |
+| Miguel Rodrigo da Silva Normando | Não identificada | Reuniões presenciais desde o projeto de DAW II e tarefa de RLS no Notion, depois transferida a João |
+| Samuel Cláudio Duarte Lima | `SamDuarte81` | Tarefas de escalabilidade e organização da documentação no Notion |
 
-Os números de commits incluem o histórico completo e não separam autoria de revisão.
+O quadro indica a participação registrada, sem contagem de commits ou de pull requests. A autoria no GitHub está concentrada na conta de João, e parte das revisões ocorreu presencialmente, então a contagem não separaria autoria de revisão.
 
-Miguel integrou a equipe, mas faleceu antes da conclusão das atividades. Por isso não há registro de participação dele no repositório, no Notion ou no GitHub, e nenhum laboratório é atribuído a ele.
+Miguel participou das reuniões presenciais nos dias de aula e estava no projeto desde a disciplina de Desenvolvimento de Aplicações Web II. Ele faleceu antes da conclusão das atividades. Por isso não há artefato dele no repositório ou no GitHub, e nenhum laboratório é atribuído a ele. A tarefa de RLS no Notion era originalmente dele.
 
 ## Commits que ajudam a separar o trabalho
 
@@ -41,14 +41,14 @@ A conta `GhostPython297` usa o mesmo e-mail de `eu-joao` e aparece uma única ve
 
 ## Pull requests por autor
 
-| Autor | Quantidade | PRs |
-|---|---|---|
-| `eu-joao` | 21 | #13 a #47, com exceção do #32 |
-| `Jhonata-07` | 1 | #32 |
+| Autor | PRs |
+|---|---|
+| `eu-joao` | #13 a #47, com exceção do #32 |
+| `Jhonata-07` | #32 |
 
 Os PRs #13 a #47 incluem documentação, RLS, MongoDB, cache, bloqueio otimista e wiki. O PR #32 trata do Object Store.
 
-A revisão era feita por quem publicava o pull request ou por um colega quando solicitado. As revisões registradas no GitHub são comentários de João (`eu-joao`), sem aprovação de outro integrante.
+No GitHub, as revisões registradas são comentários de João (`eu-joao`), sem aprovação de outro integrante. Fora do GitHub, durante o período em que a equipe usava o Notion, as revisões dos documentos eram feitas em conjunto, presencialmente na faculdade, com discussão do conteúdo. Por isso, parte da revisão não ficou registrada nas ferramentas.
 
 ## Tarefas do Notion
 
@@ -56,7 +56,7 @@ O acervo tem 16 tarefas. As mais ligadas aos laboratórios:
 
 | Tarefa | Status | Responsável |
 |---|---|---|
-| Ativar Row Level Security no Supabase | Não iniciado | Identificador sem nome acessível |
+| Ativar Row Level Security no Supabase | Não iniciado | Miguel, originalmente; João assumiu depois |
 | Refazer a modelagem do banco antigo em MongoDB | Não iniciado | João |
 | Cache Aside com Redis e Spring Boot | Feito | Sem responsável |
 | Pesquisa sobre escalabilidade | Feito | Jhonata e Samuel |
@@ -73,6 +73,7 @@ O Notion devolve identificadores de usuário sem nome para quem não é o dono d
 - **João** é o único usuário com nome visível no workspace e aparece como responsável pela modelagem MongoDB, pela migração para o Supabase e pela organização do repositório.
 - **Samuel** é responsável por "Remover arquivo readme da pasta docs", e o commit `dbf86b6`, que apaga `docs/README.md`, é dele.
 - **Jhonata** fica com o identificador restante da pesquisa de escalabilidade e com o envio do minimundo. O comentário dele na tarefa de cache traz o e-mail acadêmico e confirma o mesmo identificador.
+- **Miguel** é o responsável original da tarefa de RLS, cujo identificador não tem nome acessível. Depois que ele saiu do projeto, João assumiu a tarefa e executou a entrega (script e PR #25).
 
 ## Comentários do Notion
 
@@ -114,13 +115,18 @@ A concentração dos comentários em João confirma a limitação do rastreament
 | 3. Modelagem MongoDB | João |
 | 4. Escalabilidade | Jhonata e Samuel |
 | 5. Cache-aside com Redis | Jhonata e João |
-| 6. Object Store com S3 | Jhonata |
+| 6. Object Store com S3 | Jhonata e João |
 | 7. ACID, CAP e disponibilidade | João |
 | 8. LLM Wiki | João |
 
 ## Observações sobre a divisão
 
 - Quase todos os commits estão na conta `eu-joao`, o que concentra a autoria e dificulta separar a contribuição individual.
-- Samuel foi um dos idealizadores do conceito de modelagem reaproveitado nesta disciplina. O repositório não registra esse trabalho anterior, então ele aparece aqui como confirmado pela equipe.
-- A tarefa de RLS no Notion tem um responsável sem nome acessível. O script e o pull request são de João, e a entrega foi validada no Supabase em 14/12/2026.
+- O projeto vem da disciplina de Desenvolvimento de Aplicações Web II, feita com Samuel. Nela, Samuel ajudou na modelagem do banco de dados e na estruturação dos treinos, e João fazia os diagramas com ele. O repositório não registra esse trabalho anterior, então ele aparece aqui como confirmado pela equipe.
+- A tarefa de RLS no Notion era originalmente de Miguel, cujo identificador não tem nome acessível. João assumiu a tarefa depois que Miguel saiu do projeto: o script e o pull request são de João, e a entrega foi validada no Supabase em 14/12/2026.
+- No Lab 5, Jhonata fez a implementação inicial do cache-aside. João fez correções na estrutura do que foi implementado e ajustes posteriores, como a serialização do cache em JSON e a leitura pelo banco quando o Redis falha, em 14/12/2026.
+- No Lab 6, Jhonata implementou o Object Store no PR #32. João corrigiu as credenciais expostas no arquivo versionado e migrou a configuração para variáveis de ambiente no PR #36.
+- No Lab 4, a pesquisa e a apresentação de escalabilidade foram feitas em conjunto por Jhonata e Samuel.
+- No Lab 3, João executou o script MongoDB nos dois ambientes registrados no PR #30: no contêiner `mongo:8` do Codespaces e no MongoDB Atlas.
+- As revisões dos documentos, no período do Notion, ocorreram em conjunto e presencialmente na faculdade. Elas não geraram comentários de outros integrantes no GitHub.
 - `Copilot` e `Mistral Vibe` são ferramentas, não integrantes.
