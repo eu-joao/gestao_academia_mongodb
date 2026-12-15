@@ -47,12 +47,14 @@ A divisão abaixo combina os registros do Git, dos pull requests e do Notion com
 
 | Integrante | Conta no GitHub | Rastreamento | Laboratórios | Situação |
 |---|---|---|---|---|
-| João Augusto Silva de Araújo | `eu-joao` | 104 commits, 21 pull requests, tarefas no Notion | 1, 2, 3, 7, 8 e organização geral | Confirmado |
-| Jhonata Leonardo da Silva | `Jhonata-07` | 4 commits, PR #32 | 4, 5 e 6 | Confirmado |
-| Samuel Cláudio Duarte Lima | `SamDuarte81` | 7 commits de documentação | 1 e 4 | Confirmado |
-| Miguel Rodrigo da Silva Normando | Não identificada | Sem commit, pull request ou tarefa | Nenhum | Integrou a equipe, mas faleceu antes da entrega |
+| João Augusto Silva de Araújo | `eu-joao` | Tarefas no Notion e PRs das entregas | 1, 2, 3, 5, 6, 7, 8 e organização geral | Confirmado |
+| Jhonata Leonardo da Silva | `Jhonata-07` | PR #32 e tarefas no Notion | 4, 5 e 6 | Confirmado |
+| Samuel Cláudio Duarte Lima | `SamDuarte81` | Commits de documentação e tarefas no Notion | 1 e 4 | Confirmado |
+| Miguel Rodrigo da Silva Normando | Não identificada | Reuniões presenciais desde o DAW II e tarefa de RLS no Notion | Nenhum | Integrou a equipe, mas faleceu antes da entrega |
 
-Miguel integrou a equipe, mas faleceu antes da conclusão das atividades. Por isso, não há registro de participação dele no repositório, e nenhum laboratório é atribuído a ele neste relatório.
+Miguel integrou a equipe e participou das reuniões presenciais nos dias de aula, desde o projeto na disciplina de Desenvolvimento de Aplicações Web II. Ele faleceu antes da conclusão das atividades. Não há artefato dele no repositório, e nenhum laboratório é atribuído a ele neste relatório. A tarefa de RLS no Notion era originalmente dele; depois que ele saiu do projeto, João assumiu a tarefa e executou a entrega.
+
+As revisões do período em que a equipe usava o Notion também ocorreram em conjunto, presencialmente na faculdade, com discussão dos documentos. Por isso, parte da revisão não ficou registrada no GitHub, onde os comentários são só de João.
 
 Os detalhes de fontes, comentários e limitações do rastreamento estão em [Papéis e fontes](papeis-e-fontes.md). Este relatório mantém aqui só o quadro-síntese acima, porque ele responde ao papel de cada integrante em cada laboratório.
 
@@ -82,7 +84,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Evidências.** `docs/MINIMUNDO_V4.md`, `docs/REQUISITOS.md`, `docs/DIAGRAMAS.md`, `docs/DIAGRAMA_CONCEITUAL.png` e `docs/MODELO_LOGICO.png`.
 
-**Papel da equipe.** Samuel participou da concepção da modelagem reaproveitada nesta disciplina e da documentação. João organizou o repositório e os documentos.
+**Papel da equipe.** O projeto vem da disciplina de Desenvolvimento de Aplicações Web II, feita com Samuel. Nela, Samuel ajudou na modelagem do banco de dados e na estruturação dos treinos, e João fazia os diagramas com ele. Nesta disciplina, Samuel participou da documentação, e João organizou o repositório e os documentos.
 
 **Situação.** Concluído.
 
@@ -94,7 +96,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Evidências.** `database/rls.sql` e PR #25. Em 14/12/2026, os acessos foram testados no projeto ativo: `anon` recebeu `permission denied`; o aluno viu 1 aluno, 1 contrato, 1 cobrança e 1 treino; o administrador viu 11 alunos, 9 contratos, 9 cobranças, 11 treinos e 6 unidades. O aluno não conseguiu atualizar o próprio registro e o administrador conseguiu. O Security Advisor não retornou alertas. O comentário de reteste no PR #25 registrou ainda a revogação do `TRUNCATE` para a Data API, a reexecução do script sem erro e a manutenção das contagens de registros. Os testes de autorização usaram claims JWT simuladas no PostgreSQL, não sessões reais pela Data API.
 
-**Papel da equipe.** Script e PR por João.
+**Papel da equipe.** A tarefa era originalmente de Miguel. Depois que ele saiu do projeto, João assumiu: script e PR por João.
 
 **Situação.** Concluído e validado no serviço externo.
 
@@ -106,7 +108,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Evidências.** `database/mongodb/modelagem.js`, `docs/MODELO_DOCUMENTAL_MONGODB.md` e PR #30. O PR registra execução em contêiner `mongo:8` no Codespaces e no MongoDB Atlas, com rejeição de documento inválido e de duplicidade. Um comentário de 03/12/2026 pausou a proposta para preservar o minimundo; o PR foi integrado em 05/12/2026.
 
-**Papel da equipe.** Modelagem e PR por João. A execução foi registrada no PR.
+**Papel da equipe.** Modelagem e PR por João. João executou o script nos dois ambientes: no contêiner `mongo:8` do Codespaces e no MongoDB Atlas.
 
 **Situação.** Concluído no repositório. A execução não foi repetida nesta auditoria.
 
@@ -118,7 +120,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Evidências.** [Apresentação no Canva](https://www.canva.com/d/dwwJnNHuj0_t91t).
 
-**Papel da equipe.** Pesquisa feita por Samuel e Jhonata, conforme confirmado pela equipe e registrado na tarefa do Notion.
+**Papel da equipe.** Pesquisa e apresentação feitas em conjunto por Samuel e Jhonata, conforme confirmado pela equipe e registrado na tarefa do Notion.
 
 **Situação.** Concluído. O artefato não está versionado, então a auditoria não consegue conferir o conteúdo.
 
@@ -130,7 +132,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Evidências.** `PlanoService.java`, `CacheConfig.java`, `application.properties`, `PlanoCacheTest`, `PlanoCacheDegradacaoTest` e `CacheConfigTest`. Na tarefa do Notion, Jhonata registrou a conclusão e a remoção da pasta `target` do versionamento. Em 14/12/2026, a medição com Redis 7.2.5 e PostgreSQL 17.12 reais, em execução local, encontrou mediana de 5,748 ms no cache quente e 11,923 ms sem entrada.
 
-**Papel da equipe.** Implementação inicial por Jhonata no commit `fc158aa`, com ajustes posteriores de João.
+**Papel da equipe.** Implementação inicial por Jhonata no commit `fc158aa`. João fez correções na estrutura do que foi implementado e ajustes posteriores, como a serialização do cache em JSON e a leitura pelo banco quando o Redis falha, em 14/12/2026.
 
 **Situação.** Concluído. A latência foi medida em execução local; a medição remota e sob carga segue como trabalho futuro.
 
@@ -142,7 +144,7 @@ As datas indicam a abertura do pull request ou a integração na `main`, conform
 
 **Evidências.** `S3Config.java`, `StorageService.java`, `AlunoController.java`, PR #32, PR #36 e `StorageServiceTest`. Em 14/12/2026, o cliente S3 do projeto listou, enviou, leu e excluiu um objeto temporário. O bucket tem dois objetos em `fotos-alunos`, e um deles corresponde ao `foto_url` de um aluno.
 
-**Papel da equipe.** Implementação por Jhonata no PR #32.
+**Papel da equipe.** Implementação por Jhonata no PR #32. Correção das credenciais expostas e migração para variáveis de ambiente por João no PR #36.
 
 **Situação.** Concluído e validado no serviço externo.
 

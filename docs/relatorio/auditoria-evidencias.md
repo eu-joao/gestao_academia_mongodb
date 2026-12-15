@@ -15,8 +15,8 @@ Esta auditoria compara as afirmações da [checklist](../ATIVIDADES_DA_DISCIPLIN
 |---|---|---|---|
 | Projeto e banco relacional | Projeto e equipe em `docs/MINIMUNDO_V4.md` e `docs/REQUISITOS.md` | Banco PostgreSQL no Supabase, ativo e conferido em 14/12/2026 | Verificada no repositório e no serviço externo |
 | RLS | `database/rls.sql` com 10 tabelas, 32 políticas, revogação de privilégios e script idempotente | Script aplicado, Security Advisor sem alertas e testes de acesso executados em 14/12/2026 | Verificada no repositório e no serviço externo |
-| MongoDB | `database/mongodb/modelagem.js` cria 8 coleções com validadores, índices e dados de demonstração; decisões em `docs/MODELO_DOCUMENTAL_MONGODB.md` | PR #30 registra execução no contêiner `mongo:8` e no Atlas | Verificada no repositório; execução não reproduzida nesta auditoria |
-| Escalabilidade | Nenhum artefato no repositório | Apresentação no Canva indicada na checklist | Declarada; depende do link externo |
+| MongoDB | `database/mongodb/modelagem.js` cria 8 coleções com validadores, índices e dados de demonstração; decisões em `docs/MODELO_DOCUMENTAL_MONGODB.md` | PR #30 registra execução no contêiner `mongo:8` e no Atlas, executada por João nos dois ambientes | Verificada no repositório; execução não reproduzida nesta auditoria |
+| Escalabilidade | Nenhum artefato no repositório | Apresentação no Canva indicada na checklist, feita em conjunto por Jhonata e Samuel | Declarada; depende do link externo |
 | Cache-aside | `PlanoService` usa `@Cacheable` e `@CacheEvict`; Redis com TTL de 10 minutos, tempo limite de 2 s e valores em JSON; `CacheConfig` segue para o banco quando o cache falha; `PlanoCacheTest`, `PlanoCacheDegradacaoTest` e `CacheConfigTest` cobrem leitura, invalidação, falha e serialização | Medição local com Redis 7.2.5 e PostgreSQL 17.12 em 14/12/2026; chave gravada em JSON com TTL de 600 s | Verificada no repositório e em execução local; os testes de serviço usam cache em memória e mocks |
 | Object Store | `S3Config`, `StorageService` e `POST /alunos/{id}/foto`; `foto_url` recebe a chave do objeto; `StorageServiceTest` cobre envio e falhas | Bucket `meus-arquivos` privado e testado pelo protocolo S3 em 14/12/2026 | Verificada no repositório e no serviço externo |
 | ACID/CAP | `Cobranca` tem `@Version`; conflito retorna HTTP 409; testes de anotação, concorrência e HTTP 409; estratégia em `docs/DISPONIBILIDADE_E_LATENCIA.md` | `./mvnw test` com 15 testes aprovados; medição local de latência com Redis e PostgreSQL reais em 14/12/2026 | Bloqueio otimista, falha do Redis e latência local comprovados |
@@ -92,7 +92,7 @@ Os testes de concorrência, cache, degradação e Storage estão no PR #52. O te
 
 O levantamento completo dos comentários está em [Papéis e fontes](papeis-e-fontes.md), que é o documento canônico desse material. Esta auditoria não repete esse levantamento.
 
-A conclusão que vale para a auditoria é a limitação do rastreamento individual: os comentários registrados são de uma conta só, sem aprovação de outro integrante. Por isso, os papéis foram confirmados pela equipe e cruzados com o Notion, em vez de depender só do GitHub.
+A conclusão que vale para a auditoria é a limitação do rastreamento individual no GitHub: os comentários registrados são de uma conta só, sem aprovação de outro integrante. Fora do GitHub, as revisões dos documentos ocorreram em conjunto, presencialmente na faculdade, durante o período em que a equipe usava o Notion, sem gerar comentários dos demais integrantes nas ferramentas. Por isso, os papéis foram confirmados pela equipe e cruzados com o Notion, em vez de depender só do GitHub.
 
 ## Próximas verificações
 
